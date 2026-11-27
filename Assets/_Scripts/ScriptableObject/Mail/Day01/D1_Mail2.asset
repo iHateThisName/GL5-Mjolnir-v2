@@ -12,20 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 512e690ce28917a41ac9e284534f322b, type: 3}
   m_Name: D1_Mail2
   m_EditorClassIdentifier: Assembly-CSharp::MailData
-  situationName: 
+  situationName: Linda's Concirns
   parentSituation: {fileID: 0}
-  requiredSituations: []
+  requiredSituations:
+  - {fileID: 11400000, guid: 09b1de85cf66397489e33f3ab36d7b21, type: 2}
   requiredConditions: []
   resultingSuccessConditions: []
   resultingFailedConditions: []
   initialState: 0
-  taskType: 0
-  displayName: 
-  emailAddress: 
-  emailHeader: 
-  emailBody: []
+  taskType: 3
+  displayName: LIndaFromYourCompany
+  emailAddress: LInda@Mjolnir-Office.no
+  emailHeader: Before you leave
+  emailBody:
+  - 'Before you leave for the day, may I sugjest that you go around and talk to everybody.
+
+    I would like to do it myself, but my hip is acting up from walking to greet you at the elevator earlyer.'
   difficulty: 0
-  mailType: 0
+  mailType: 2
   attachmentFiles: []
   actionButtonLabel: ACTION
   hoverPreviewUrl: 
