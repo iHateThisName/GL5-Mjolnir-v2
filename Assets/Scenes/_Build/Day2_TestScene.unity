@@ -6382,6 +6382,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5759164650320862285, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
   m_PrefabInstance: {fileID: 1266865539}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1690257655 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8847950880765416963, guid: 83eddcb92504eb94bb1639639d77f31c, type: 3}
+  m_PrefabInstance: {fileID: 8236205246045455001}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1724852946
 GameObject:
   m_ObjectHideFlags: 0
@@ -8292,6 +8297,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MandatoryMeetingRoom
       objectReference: {fileID: 0}
+    - target: {fileID: 1241118813679716920, guid: 83eddcb92504eb94bb1639639d77f31c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1247445288422729770, guid: 83eddcb92504eb94bb1639639d77f31c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -8372,6 +8381,38 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1064176890}
+    - target: {fileID: 7262775804260188365, guid: 83eddcb92504eb94bb1639639d77f31c, type: 3}
+      propertyPath: OnConditionMet.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7262775804260188365, guid: 83eddcb92504eb94bb1639639d77f31c, type: 3}
+      propertyPath: OnConditionMet.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7262775804260188365, guid: 83eddcb92504eb94bb1639639d77f31c, type: 3}
+      propertyPath: OnConditionMet.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1690257655}
+    - target: {fileID: 7262775804260188365, guid: 83eddcb92504eb94bb1639639d77f31c, type: 3}
+      propertyPath: OnConditionMet.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7262775804260188365, guid: 83eddcb92504eb94bb1639639d77f31c, type: 3}
+      propertyPath: OnConditionMet.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 7262775804260188365, guid: 83eddcb92504eb94bb1639639d77f31c, type: 3}
+      propertyPath: OnConditionMet.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7262775804260188365, guid: 83eddcb92504eb94bb1639639d77f31c, type: 3}
+      propertyPath: OnConditionMet.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7262775804260188365, guid: 83eddcb92504eb94bb1639639d77f31c, type: 3}
+      propertyPath: OnConditionMet.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8097520482497155990, guid: 83eddcb92504eb94bb1639639d77f31c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -8388,6 +8429,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2092546784}
+    - target: {fileID: 8847950880765416963, guid: 83eddcb92504eb94bb1639639d77f31c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

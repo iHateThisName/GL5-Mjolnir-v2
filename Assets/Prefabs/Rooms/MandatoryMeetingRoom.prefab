@@ -565,6 +565,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: -77.546
       objectReference: {fileID: 0}
+    - target: {fileID: 5765361930220977010, guid: 90c70f970b7bef1458a4dfe4086ae4f0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8305138320306414269, guid: 90c70f970b7bef1458a4dfe4086ae4f0, type: 3}
       propertyPath: m_Name
       value: Npc_Prefab_Courtnie (1)
@@ -628,6 +632,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 8126409216433067116}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+--- !u!1 &8126409216433067116 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5765361930220977010, guid: 90c70f970b7bef1458a4dfe4086ae4f0, type: 3}
+  m_PrefabInstance: {fileID: 2361117663814856478}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3964282602986285549
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -709,6 +730,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5928270613437170052}
     m_Modifications:
+    - target: {fileID: 1486347796776737024, guid: a99b1c4df2b6e8246bf58e38ceec9869, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4957736717504700988, guid: a99b1c4df2b6e8246bf58e38ceec9869, type: 3}
       propertyPath: m_Name
       value: Npc_Prefab_Harper
@@ -832,6 +857,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 6261873738140938019}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!4 &4499976234246068200 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8950082949217051083, guid: a99b1c4df2b6e8246bf58e38ceec9869, type: 3}
@@ -848,6 +885,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6b93b9111aa74035bd717809a504540, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcAnimationController
+--- !u!1 &6261873738140938019 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1486347796776737024, guid: a99b1c4df2b6e8246bf58e38ceec9869, type: 3}
+  m_PrefabInstance: {fileID: 4775563342527018531}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5191857164658356150
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1137,6 +1179,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 09fee114f7ef14d0686f95dd1a17ef9f, type: 2}
+    - target: {fileID: 4542135038065999162, guid: d90576f871f814145ad500c9867bc299, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5583761562695902450, guid: d90576f871f814145ad500c9867bc299, type: 3}
       propertyPath: m_Name
       value: Npc_Prefab_Linda
@@ -1184,6 +1230,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 7312832854304183625}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &3777581159122579076 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7933138506416228087, guid: d90576f871f814145ad500c9867bc299, type: 3}
@@ -1200,6 +1258,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 270713608875795652, guid: d90576f871f814145ad500c9867bc299, type: 3}
   m_PrefabInstance: {fileID: 6517976930814011507}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7312832854304183625 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4542135038065999162, guid: d90576f871f814145ad500c9867bc299, type: 3}
+  m_PrefabInstance: {fileID: 6517976930814011507}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6525169319167550848
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1208,6 +1271,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5928270613437170052}
     m_Modifications:
+    - target: {fileID: 3639179961123480, guid: 5408f8ff432d3d9499beb9bfa31f8d19, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 243378421704639856, guid: 5408f8ff432d3d9499beb9bfa31f8d19, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.7649585
@@ -1297,6 +1364,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8749035620052007117, guid: 5408f8ff432d3d9499beb9bfa31f8d19, type: 3}
   m_PrefabInstance: {fileID: 6525169319167550848}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6522025057569023768 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3639179961123480, guid: 5408f8ff432d3d9499beb9bfa31f8d19, type: 3}
+  m_PrefabInstance: {fileID: 6525169319167550848}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &6551246028928868380 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 28355722756228508, guid: 5408f8ff432d3d9499beb9bfa31f8d19, type: 3}
@@ -1331,6 +1403,18 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 6522025057569023768}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &7573207971340997679 stripped
 MonoBehaviour:
@@ -1453,6 +1537,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1589691648490025925, guid: 6dfe0b71ead573f4b80a49a4d39e5b5e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3276093742879046596, guid: 6dfe0b71ead573f4b80a49a4d39e5b5e, type: 3}
       propertyPath: m_Name
       value: Npc_Prefab_Roger
@@ -1539,9 +1627,26 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 8847950880765416963}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!4 &7560050367789310791 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 301518601719056001, guid: 6dfe0b71ead573f4b80a49a4d39e5b5e, type: 3}
+  m_PrefabInstance: {fileID: 7837816219272455622}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8847950880765416963 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1589691648490025925, guid: 6dfe0b71ead573f4b80a49a4d39e5b5e, type: 3}
   m_PrefabInstance: {fileID: 7837816219272455622}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8238245592584198318
@@ -1716,6 +1821,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2380163343034380722, guid: 47371f8eb19fc440c898ae51d5460425, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3276093742879046596, guid: 47371f8eb19fc440c898ae51d5460425, type: 3}
       propertyPath: m_Name
       value: Npc_Prefab_Boss
@@ -1723,8 +1832,51 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4300333153969105567, guid: 47371f8eb19fc440c898ae51d5460425, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 803570623880278609}
   m_SourcePrefab: {fileID: 100100000, guid: 47371f8eb19fc440c898ae51d5460425, type: 3}
+--- !u!1 &5662846120295305290 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4300333153969105567, guid: 47371f8eb19fc440c898ae51d5460425, type: 3}
+  m_PrefabInstance: {fileID: 8447524416615578325}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &803570623880278609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5662846120295305290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8acd92227f21dfa4eb3fd3e579ea24c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConditionSignal
+  <conditionState>k__BackingField:
+    Condition: 11
+    ExpectedState: 1
+  OnConditionMet:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6067381414821038951}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+--- !u!1 &6067381414821038951 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2380163343034380722, guid: 47371f8eb19fc440c898ae51d5460425, type: 3}
+  m_PrefabInstance: {fileID: 8447524416615578325}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8148303794605423700 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 301518601719056001, guid: 47371f8eb19fc440c898ae51d5460425, type: 3}
