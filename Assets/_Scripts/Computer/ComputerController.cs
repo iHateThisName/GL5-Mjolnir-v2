@@ -91,4 +91,12 @@ public class ComputerController : MonoBehaviour {
             this.WindowCalenderGameobject.SetActive(false);
         }
     }
+
+    public void OpenMailWindow()
+    {
+        if (this.WindowMailGameobject == null) return;
+
+        this.WindowMailGameobject.SetActive(true);
+        this.WindowMailGameobject.transform.SetAsLastSibling();
+    }
 }

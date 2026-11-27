@@ -298,7 +298,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5701449579961626938, guid: 47371f8eb19fc440c898ae51d5460425, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8312741564946785861, guid: 47371f8eb19fc440c898ae51d5460425, type: 3}
       propertyPath: m_LocalRotation.w

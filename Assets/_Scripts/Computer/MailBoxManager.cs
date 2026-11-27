@@ -3,6 +3,7 @@ using System.Linq;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Author: https://github.com/iHateThisName
@@ -12,16 +13,17 @@ public class MailBoxManager : MonoBehaviour
     [SerializeField] private List<MailData> mailDataList = new List<MailData>();
     [SerializeField] private Transform mailContainer;
     [SerializeField] private MailSelectedController mailSelectedController;
+    [SerializeField] private ComputerController computerController;
 
     [Header("SFX References")]
     [SerializeField] private AudioClip mailSuccessSFX;
     [SerializeField] private AudioClip mailFailedSFX;
 
     [Header("New Mail Notification")]
-    [Tooltip("Small panel with icon + text on the computer desktop. Stays visible until the inbox is opened.")]
+    [Tooltip("Small panel with icon + text on the computer desktop. Stays visible until clicked or cleared.")]
     [SerializeField] private GameObject newMailNotificationPopup;
+    [SerializeField] private Button notificationButton;
     [SerializeField] private TMP_Text notificationTitleText;
-    [SerializeField] private TMP_Text notificationAddressText;
     [SerializeField] private SFXController newMailSFXController;
     [SerializeField] private float popupTweenDuration = 0.35f;
 
@@ -32,7 +34,9 @@ public class MailBoxManager : MonoBehaviour
 
     private readonly Dictionary<MailData, MailController> mailViews = new Dictionary<MailData, MailController>();
     private readonly HashSet<MailData> notifiedMails = new HashSet<MailData>();
+    private readonly HashSet<MailData> readMails = new HashSet<MailData>();
     private SituationManager manager;
+    private MailData currentNotificationMail;
     private bool started;
     private Vector3 popupDefaultScale = Vector3.one;
 
@@ -41,9 +45,16 @@ public class MailBoxManager : MonoBehaviour
         if (this.mailSelectedController == null && this.transform.parent != null)
             this.mailSelectedController = this.transform.parent.GetComponentInChildren<MailSelectedController>(true);
 
+        if (this.computerController == null)
+            this.computerController = this.GetComponentInParent<ComputerController>(true);
+
         if (this.newMailNotificationPopup != null)
         {
             this.popupDefaultScale = this.newMailNotificationPopup.transform.localScale;
+
+            if (this.notificationButton == null)
+                this.notificationButton = this.newMailNotificationPopup.GetComponentInChildren<Button>(true);
+
             this.newMailNotificationPopup.SetActive(false);
         }
 
@@ -76,6 +87,13 @@ public class MailBoxManager : MonoBehaviour
         // Pair and deduplicate only our own listeners.
         this.mailSelectedController.selectedMailFinished.RemoveListener(this.OnMailFinished);
         this.mailSelectedController.selectedMailFinished.AddListener(this.OnMailFinished);
+
+        if (this.notificationButton != null)
+        {
+            this.notificationButton.onClick.RemoveListener(this.OnNotificationClicked);
+            this.notificationButton.onClick.AddListener(this.OnNotificationClicked);
+        }
+
         this.manager.OnSituationStateChange -= this.OnSituationStateChange;
         this.manager.OnSituationStateChange += this.OnSituationStateChange;
         this.manager.OnMailPresentationCompleted -= this.OnPresentationCompleted;
@@ -96,6 +114,10 @@ public class MailBoxManager : MonoBehaviour
     {
         if (this.mailSelectedController != null)
             this.mailSelectedController.selectedMailFinished.RemoveListener(this.OnMailFinished);
+
+        if (this.notificationButton != null)
+            this.notificationButton.onClick.RemoveListener(this.OnNotificationClicked);
+
         if (this.manager != null)
         {
             this.manager.OnSituationStateChange -= this.OnSituationStateChange;
@@ -119,6 +141,8 @@ public class MailBoxManager : MonoBehaviour
 
     public void ClearNotification()
     {
+        this.currentNotificationMail = null;
+
         if (this.newMailNotificationPopup != null)
         {
             this.newMailNotificationPopup.transform.DOKill();
@@ -163,8 +187,27 @@ public class MailBoxManager : MonoBehaviour
             Destroy(view.gameObject);
             return;
         }
-        view.mailButton.onClick.AddListener(() => this.mailSelectedController.SelectMail(mail));
+        view.mailButton.onClick.AddListener(() => this.OpenMail(mail));
         this.mailViews.Add(mail, view);
+    }
+
+    private void OpenMail(MailData mail)
+    {
+        if (mail == null) return;
+
+        this.readMails.Add(mail);
+
+        if (this.currentNotificationMail == mail)
+            this.ClearNotification();
+
+        this.mailSelectedController.SelectMail(mail);
+        this.RefreshAll();
+    }
+
+    private void OnNotificationClicked()
+    {
+        this.computerController?.OpenMailWindow();
+        this.ClearNotification();
     }
 
     private void OnSituationStateChange(SituationData situation)
@@ -195,13 +238,12 @@ public class MailBoxManager : MonoBehaviour
 
     private void ShowNotificationPopup(MailData mail, bool animate)
     {
-        if (this.notificationTitleText != null)
-            this.notificationTitleText.text = mail.EmailHeader;
+        this.currentNotificationMail = mail;
 
-        if (this.notificationAddressText != null)
-            this.notificationAddressText.text = string.IsNullOrWhiteSpace(mail.EmailAddress)
-                ? mail.DisplayName
-                : mail.EmailAddress;
+        if (this.notificationTitleText != null)
+            this.notificationTitleText.text = string.IsNullOrWhiteSpace(mail.DisplayName)
+                ? mail.EmailAddress
+                : mail.DisplayName;
 
         if (this.newMailNotificationPopup == null)
             return;
@@ -227,7 +269,7 @@ public class MailBoxManager : MonoBehaviour
     {
         if (this.manager == null) return;
 
-        int activeCount = 0;
+        int unreadCount = 0;
 
         foreach (var pair in this.mailViews)
         {
@@ -235,14 +277,14 @@ public class MailBoxManager : MonoBehaviour
                            this.manager.PendingMailPresentation.Mail == pair.Key;
             bool active = this.manager.GetSituationState(pair.Key) == SituationManager.SituationStateEnum.Active;
 
-            if (active)
-                activeCount++;
+            if (active && !this.readMails.Contains(pair.Key))
+                unreadCount++;
 
             pair.Value.gameObject.SetActive(active || pending);
             pair.Value.mailButton.interactable = this.manager.IsReady && active && !this.manager.HasPendingMailPresentation;
         }
 
-        this.UpdateUnreadBadge(activeCount);
+        this.UpdateUnreadBadge(unreadCount);
     }
 
     private void UpdateUnreadBadge(int count)

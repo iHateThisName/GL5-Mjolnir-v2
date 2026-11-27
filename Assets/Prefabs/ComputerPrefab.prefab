@@ -973,11 +973,12 @@ MonoBehaviour:
   mailDataList: []
   mailContainer: {fileID: 1621234484231184076}
   mailSelectedController: {fileID: 7459759361694655471}
+  computerController: {fileID: 7115312489780355691}
   mailSuccessSFX: {fileID: 8300000, guid: 8a80e837b765d524988b5b98e772823c, type: 3}
   mailFailedSFX: {fileID: 8300000, guid: 7be270c695d428b40b3f7c52cf870aab, type: 3}
   newMailNotificationPopup: {fileID: 452260402693997333}
-  notificationTitleText: {fileID: 1958103675194551534}
-  notificationAddressText: {fileID: 3468890029790521761}
+  notificationButton: {fileID: 2035343074091194630}
+  notificationTitleText: {fileID: 3468890029790521761}
   newMailSFXController: {fileID: 3775623651226748151}
   popupTweenDuration: 0.35
   unreadBadgeRoot: {fileID: 2444278206508752613}
@@ -1189,13 +1190,14 @@ GameObject:
   - component: {fileID: 2522666157877684283}
   - component: {fileID: 8306860297026721211}
   - component: {fileID: 206596172578208079}
+  - component: {fileID: 2035343074091194630}
   m_Layer: 0
   m_Name: EmailNotification
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2522666157877684283
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1256,6 +1258,62 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2035343074091194630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452260402693997333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 206596172578208079}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7115312489780355691}
+        m_TargetAssemblyTypeName: ComputerController, Assembly-CSharp
+        m_MethodName: OpenMailWindow
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &455799654435910111
 GameObject:
   m_ObjectHideFlags: 0
@@ -12645,7 +12703,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1437810274719804990
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14574,7 +14632,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 0.21418, y: -0.017}
+  m_AnchoredPosition: {x: 0.21418, y: 0.015}
   m_SizeDelta: {x: 0.2145, y: 0.03255}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9137816077988815124

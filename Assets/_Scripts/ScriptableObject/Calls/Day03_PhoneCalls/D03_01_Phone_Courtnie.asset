@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: D03_01_Phone_Courtnie
   m_EditorClassIdentifier: Assembly-CSharp::CallData
   situationName: CourtnieCalling
-  parentSituation: {fileID: 11400000, guid: 3a8f694e9723aba4bba2d413e3f49abe, type: 2}
-  requiredSituations: []
+  parentSituation: {fileID: 0}
+  requiredSituations:
+  - {fileID: 11400000, guid: 3a8f694e9723aba4bba2d413e3f49abe, type: 2}
   requiredConditions: []
   resultingSuccessConditions: []
   resultingFailedConditions: []
