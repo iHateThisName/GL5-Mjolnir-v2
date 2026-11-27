@@ -20,7 +20,7 @@ MonoBehaviour:
   resultingSuccessConditions: []
   resultingFailedConditions: []
   initialState: 0
-  Portrait: {fileID: 0}
+  Portrait: {fileID: 21300000, guid: 7bb84f945266f1a47937ceab4f451c53, type: 3}
   Name: 
   Lines:
   - "Alright, so Courtnie was already a pain to deal with\u2026"

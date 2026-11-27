@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 512e690ce28917a41ac9e284534f322b, type: 3}
+  m_Name: D03_05_Mail_BossScam
+  m_EditorClassIdentifier: Assembly-CSharp::MailData
+  situationName: 
+  parentSituation: {fileID: 0}
+  requiredSituations:
+  - {fileID: 11400000, guid: ff7ea2d194fe40f489bb3b353a92eb7f, type: 2}
+  requiredConditions: []
+  resultingSuccessConditions:
+  - Condition: 13
+    ExpectedState: 1
+  - Condition: 6
+    ExpectedState: 1
+  resultingFailedConditions:
+  - Condition: 11
+    ExpectedState: 1
+  - Condition: 6
+    ExpectedState: 1
+  initialState: 0
+  taskType: 0
+  displayName: The Boss (CEO)
+  emailAddress: boss@mjolnir-office.no
+  emailHeader: Q4 Performance & Security Review
+  emailBody:
+  - 'Hi,
+
+
+
+    Thanks for keeping on top of the inbox this week. I''ve finished writing up your Q4 performance evaluation and uploaded it to the internal HR portal.
+
+
+
+    Take a quick look when you have a moment and sign off on the summary so I can send it over to payroll before the weekend.
+
+
+
+    <u><color=#0645AD><link="BossFinalTest">View Q4 Performance Evaluation</link></color></u>
+
+
+
+    Best,
+
+    Boss'
+  difficulty: 0
+  mailType: 4
+  attachmentFiles: []
+  actionButtonLabel: APPROVE ORDER
+  hoverPreviewUrl: https://intranet.mjolnir-office.no/ord510
+  isScam: 1
+  correctRedFlags: 01000000i
+  feedbackReplyText: 
+  annotatedEmailBody:
+  - 'Hi,
+
+
+
+    Thanks for keeping on top of the inbox this week. I''ve finished writing up your Q4 performance evaluation and uploaded it to the internal HR portal.
+
+
+
+    Take a quick look when you have a moment and sign off on the summary so I can send it over to payroll before the weekend.
+
+
+
+    <u><color=#0645AD><link="BossFinalTest"><mark=#ff000066>https://intranet.mjolnir-office.co/hr/q4-review</mark></link></color></u>
+
+
+
+    Best,
+
+    Boss'
+  annotatedEmailAddress: <mark=#ff000066>varsel@norskpensjon-konto.no</mark>
+  ruinedCoworkerPrefab: {fileID: 0}
+  scoldingDialogue: {fileID: 11400000, guid: 7340b440f47c73e43a0200e74bbb8c7f, type: 2}
+  falseReportDialogue: {fileID: 0}
+  successDialogue: {fileID: 11400000, guid: b520cf8487dde1145a672deda99da721, type: 2}
+  rewardPrefab: {fileID: 3013054809460894873, guid: 408ee3231697877478ceaaf37b79225b, type: 3}

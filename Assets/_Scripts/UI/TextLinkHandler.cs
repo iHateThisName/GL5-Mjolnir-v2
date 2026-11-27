@@ -28,10 +28,12 @@ public class TextLinkHandler : MonoBehaviour, IPointerClickHandler
     private const string CUSTOMS_FEE_SCAM_LINK_ID = "CustomsFeeScam";
     private const string BRUCE_RECEIPT_LINK_ID = "BruceReceipt";
     private const string BIFROST_BUDGET_LINK_ID = "BifrostBudget";
-    private const string COURTNIE_GIFT_BASKET_LINK_ID = "CourtnieGiftBasket"; // Added Courtnie's Legit PR Email
-
     // Day 3
+    private const string COURTNIE_GIFT_BASKET_LINK_ID = "CourtnieGiftBasket"; 
     private const string SKATTEETATEN_VAT_LINK_ID = "SkatteetatenVAT";
+    private const string ROGER_PENSION_EPK_LINK_ID = "RogerPensionEPK";
+    private const string NORDIC_BAKERY_ORDER_LINK_ID = "NordicBakeryOrder";
+    private const string BOSS_FINAL_TEST_LINK_ID = "BossFinalTest";
 
     private void Awake()
     {
@@ -100,6 +102,15 @@ public class TextLinkHandler : MonoBehaviour, IPointerClickHandler
             case SKATTEETATEN_VAT_LINK_ID:
                 Debug.Log("https://altinn.skatteetaten-innlogging.no/auth");
                 break;
+            case ROGER_PENSION_EPK_LINK_ID:
+                Debug.Log("https://epk.norskpensjon-konto.no/bankid/sign-transfer");
+                break;
+            case NORDIC_BAKERY_ORDER_LINK_ID:
+                Debug.Log("https://orders.nordicbakery.no/mjolnir-as/ord-402");
+                break;
+            case BOSS_FINAL_TEST_LINK_ID:
+                Debug.Log("https://intranet.mjolnir-office.co/hr/q4-review");
+                break;
             default:
                 Debug.LogWarning($"Unhandled link ID: {linkId}, link text: {linkInfo.GetLinkText()}");
                 break;
@@ -142,6 +153,12 @@ public class TextLinkHandler : MonoBehaviour, IPointerClickHandler
             // Day 3
             case SKATTEETATEN_VAT_LINK_ID:
                 return "https://altinn.skatteetaten-innlogging.no/auth";
+            case ROGER_PENSION_EPK_LINK_ID:
+                return "https://epk.norskpensjon-konto.no/bankid/sign-transfer";
+            case NORDIC_BAKERY_ORDER_LINK_ID:
+                return "https://orders.nordicbakery.no/mjolnir-as/ord-402";
+            case BOSS_FINAL_TEST_LINK_ID:
+                return "https://intranet.mjolnir-office.co/hr/q4-review";
             default:
                 Debug.LogWarning($"Unhandled link ID: {linkId}, link text: {this.text.textInfo.linkInfo[linkIndex].GetLinkText()}");
                 break;

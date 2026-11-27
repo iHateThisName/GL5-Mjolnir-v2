@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 512e690ce28917a41ac9e284534f322b, type: 3}
+  m_Name: D03_03_Mail_Pension
+  m_EditorClassIdentifier: Assembly-CSharp::MailData
+  situationName: 
+  parentSituation: {fileID: 0}
+  requiredSituations:
+  - {fileID: 11400000, guid: aff43a53683bca94e835f85cd56f9731, type: 2}
+  requiredConditions: []
+  resultingSuccessConditions:
+  - Condition: 13
+    ExpectedState: 1
+  resultingFailedConditions:
+  - Condition: 11
+    ExpectedState: 1
+  initialState: 0
+  taskType: 0
+  displayName: Norsk Pensjon
+  emailAddress: varsel@norskpensjon-konto.no
+  emailHeader: 'Urgent: Scheduled Transfer of Your Egen Pensjonskonto (EPK)'
+  emailBody:
+  - "Dear Roger,\r\n\r\nA mandatory provider migration has been registered for your accumulated Egen pensjonskonto (EPK) balance.\r\n\r\nUnless you confirm your current fund allocation before 16:00 today, your pension savings will automatically be transferred to a standard managed account with an annual 2.4% administration fee.\r\n\r\nTo keep your current terms and block the transfer, please verify your identity with BankID and sign the retention order below:\r\n\r\n<u><color=#0645AD><link=\"RogerPensionEPK\">Verify & Block Pension Transfer</link></color></u>\r\n\r\nBest regards,\r\nNorsk Pensjon \u2013 Kundeservice"
+  difficulty: 0
+  mailType: 4
+  attachmentFiles: []
+  actionButtonLabel: APPROVE ORDER
+  hoverPreviewUrl: https://intranet.mjolnir-office.no/ord510
+  isScam: 1
+  correctRedFlags: 01000000020000000400000000000000i
+  feedbackReplyText: 
+  annotatedEmailBody:
+  - "Dear Roger,\r\n\r\nA mandatory provider migration has been registered for your accumulated Egen pensjonskonto (EPK) balance.\r\n\r\n<mark=#ff000066>Unless you confirm your current fund allocation before 16:00 today, your pension savings will automatically be transferred to a standard managed account with an annual 2.4% administration fee.</mark>\r\n\r\nTo keep your current terms and block the transfer, please <mark=#ff000066>verify your identity with BankID and sign the retention order</mark> below:\r\n\r\n<u><color=#0645AD><link=\"RogerPensionEPK\"><mark=#ff000066>https://epk.norskpensjon-konto.no/bankid/sign-transfer</mark></link></color></u>\r\n\r\nBest regards,\r\nNorsk Pensjon \u2013 Kundeservice"
+  annotatedEmailAddress: <mark=#ff000066>varsel@norskpensjon-konto.no</mark>
+  ruinedCoworkerPrefab: {fileID: 0}
+  scoldingDialogue: {fileID: 11400000, guid: df6fe203bc337a84a8844dd200b0e20e, type: 2}
+  falseReportDialogue: {fileID: 0}
+  successDialogue: {fileID: 11400000, guid: d6736a7503489f24599de779477fc3f7, type: 2}
+  rewardPrefab: {fileID: 3013054809460894873, guid: 408ee3231697877478ceaaf37b79225b, type: 3}

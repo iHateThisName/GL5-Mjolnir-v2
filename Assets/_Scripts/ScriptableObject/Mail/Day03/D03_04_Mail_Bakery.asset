@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 512e690ce28917a41ac9e284534f322b, type: 3}
+  m_Name: D03_04_Mail_Bakery
+  m_EditorClassIdentifier: Assembly-CSharp::MailData
+  situationName: 
+  parentSituation: {fileID: 0}
+  requiredSituations:
+  - {fileID: 11400000, guid: 7128e4ece27334d4c843a4bcbea5c71a, type: 2}
+  requiredConditions: []
+  resultingSuccessConditions:
+  - Condition: 13
+    ExpectedState: 1
+  resultingFailedConditions:
+  - Condition: 12
+    ExpectedState: 1
+  initialState: 0
+  taskType: 0
+  displayName: Nordic Bakery
+  emailAddress: orders@nordicbakery.no
+  emailHeader: 'Urgent: Friday Pastry & Napkin Delivery Confirmation'
+  emailBody:
+  - "Hi Mjolnir AS,\r\n\r\nOur driver is loading the van for your Friday office catering order (30x cinnamon buns, 20x croissants, and 2 packs of napkins).\r\n\r\nOur usual contact at your reception didn't pick up, so could someone please confirm the delivery slot for 13:00 before the van leaves the bakery? No payment is needed\u2014this is already billed to your company invoice account.\r\n\r\n<u><color=#0645AD><link=\"NordicBakeryOrder\">Confirm Delivery Slot (#402)</link></color></u>\r\n\r\nBest regards,\r\nNordic Bakery \u2013 Corporate Orders"
+  difficulty: 0
+  mailType: 4
+  attachmentFiles: []
+  actionButtonLabel: APPROVE ORDER
+  hoverPreviewUrl: https://intranet.mjolnir-office.no/ord510
+  isScam: 0
+  correctRedFlags: 
+  feedbackReplyText: 
+  annotatedEmailBody:
+  - 'Hi,
+
+
+
+    Thanks for keeping on top of the inbox this week. I''ve finished writing up your Q4 performance evaluation and uploaded it to the internal HR portal.
+
+
+
+    Take a quick look when you have a moment and sign off on the summary so I can send it over to payroll before the weekend.
+
+
+
+    <u><color=#0645AD><link="BossFinalTest"><mark=#ff000066>https://intranet.mjolnir-office.co/hr/q4-review</mark></link></color></u>
+
+
+
+    Best,
+
+    Boss'
+  annotatedEmailAddress: <mark=#ff000066>varsel@norskpensjon-konto.no</mark>
+  ruinedCoworkerPrefab: {fileID: 0}
+  scoldingDialogue: {fileID: 0}
+  falseReportDialogue: {fileID: 11400000, guid: 3a47e05352ec75445a58c1f7b451d0cb, type: 2}
+  successDialogue: {fileID: 11400000, guid: c38586083c46cb842adae5c22cd991a2, type: 2}
+  rewardPrefab: {fileID: 3013054809460894873, guid: 408ee3231697877478ceaaf37b79225b, type: 3}

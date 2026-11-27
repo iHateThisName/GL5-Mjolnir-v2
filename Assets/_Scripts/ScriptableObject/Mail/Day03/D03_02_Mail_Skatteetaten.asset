@@ -13,14 +13,15 @@ MonoBehaviour:
   m_Name: D03_02_Mail_Skatteetaten
   m_EditorClassIdentifier: Assembly-CSharp::MailData
   situationName: 
-  parentSituation: {fileID: 11400000, guid: 5ea037c9fd3b7ea41a00225f11f51665, type: 2}
-  requiredSituations: []
+  parentSituation: {fileID: 0}
+  requiredSituations:
+  - {fileID: 11400000, guid: 5ea037c9fd3b7ea41a00225f11f51665, type: 2}
   requiredConditions: []
   resultingSuccessConditions:
   - Condition: 13
     ExpectedState: 1
   resultingFailedConditions:
-  - Condition: 12
+  - Condition: 11
     ExpectedState: 1
   initialState: 0
   taskType: 0

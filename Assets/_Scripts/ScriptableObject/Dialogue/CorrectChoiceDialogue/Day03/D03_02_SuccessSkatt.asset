@@ -23,5 +23,6 @@ MonoBehaviour:
   Portrait: {fileID: 21300000, guid: f53b34c10b84d8a44bf0b56c41242200, type: 3}
   Name: 
   Lines:
-  - Well done!
+  - Thanks for the help.
   - You are on fire today!
+  - Please go away now.

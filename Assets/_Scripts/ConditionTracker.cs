@@ -160,6 +160,8 @@ public class ConditionTracker : Singleton<ConditionTracker> {
         IsLindaUniqueDialogue02Done = 25,
         IsRogerUniqueDialogue01Done = 26,
         IsRogerUniqueDialogue02Done = 27,
+        //Final Promotion
+        FinalMeeting = 28,
     }
 
     /// <summary>
