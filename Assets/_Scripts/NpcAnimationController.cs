@@ -1,3 +1,4 @@
+using System.Diagnostics.Contracts;
 using UnityEngine;
 
 public class NpcAnimationController : MonoBehaviour
@@ -16,16 +17,19 @@ public class NpcAnimationController : MonoBehaviour
         
     }
 
+    [ContextMenu("Play idle")] 
     public void isIdle()
     {
         animator.SetTrigger("isIdle");
     }
 
+    [ContextMenu("Play sitting")]
     public void isSitting()
     {
         animator.SetTrigger("isSitting");
     }
 
+    [ContextMenu("Is at desk")]
     public void isAtDesk()
     {
         animator.SetTrigger("isAtDesk");
