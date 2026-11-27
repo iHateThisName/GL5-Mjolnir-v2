@@ -2251,7 +2251,7 @@ PrefabInstance:
       objectReference: {fileID: 1657429162}
     - target: {fileID: 1172210483195517689, guid: 0fb1add1d955b2144bf5f3502fc1cbeb, type: 3}
       propertyPath: m_VersionIndex
-      value: 279
+      value: 291
       objectReference: {fileID: 0}
     - target: {fileID: 1731682723142328809, guid: 0fb1add1d955b2144bf5f3502fc1cbeb, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -2355,7 +2355,7 @@ PrefabInstance:
       objectReference: {fileID: 2130268748}
     - target: {fileID: 7885652527208763916, guid: 0fb1add1d955b2144bf5f3502fc1cbeb, type: 3}
       propertyPath: m_VersionIndex
-      value: 279
+      value: 291
       objectReference: {fileID: 0}
     - target: {fileID: 8262957961950589665, guid: 0fb1add1d955b2144bf5f3502fc1cbeb, type: 3}
       propertyPath: m_Mesh
@@ -5926,6 +5926,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1861112808}
     m_Modifications:
+    - target: {fileID: 4701323810194560219, guid: 7d1fbcf879d569a4cb11973f4146607d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: ef0077efbf0a1e347bffa33120fe8e04, type: 3}
     - target: {fileID: 5583542292758140211, guid: 7d1fbcf879d569a4cb11973f4146607d, type: 3}
       propertyPath: m_IsActive
       value: 1
