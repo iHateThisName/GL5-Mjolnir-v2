@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI; // Added for the Button
@@ -20,12 +19,13 @@ public class SummaryUI : MonoBehaviour {
     [SerializeField] private Button mainMenuButton; // Drag your UI Button here in the Inspector
 
     [Header("Grade Sprites")]
-    [SerializeField] private Sprite gradeS;
-    [SerializeField] private Sprite gradeA;
-    [SerializeField] private Sprite gradeB;
-    [SerializeField] private Sprite gradeC;
+    private Sprite GradeS => GameManager.Instance.GradeS;
+    private Sprite GradeA => GameManager.Instance.GradeA;
+    private Sprite GradeB => GameManager.Instance.GradeB;
+    private Sprite GradeC => GameManager.Instance.GradeC;
 
     private ConditionTracker conditionTracker;
+    private SummaryDTO summaryDTO;
 
     private void OnEnable() {
         conditionTracker = ConditionTracker.Instance;
@@ -139,6 +139,8 @@ public class SummaryUI : MonoBehaviour {
 
         this.summaryContainer.gameObject.SetActive(true);
 
+        GameManager.Instance.SetSummary(new SummaryDTO(highestGrade: gradeEnum, calenderText: $"Emails: {completedEmails}/{totalEmails}"));
+
     }
 
     public GradeEnum CalculateGrade(int totalEmails, int totalScamEmail, int completedEmails, int correctlyScamReportedPointsOptions) {
@@ -164,55 +166,9 @@ public class SummaryUI : MonoBehaviour {
     }
 
     private void SetGradeImage(GradeEnum grade) {
-
-        switch (grade) {
-            case GradeEnum.S:
-                this.gradeImage.sprite = this.gradeS;
-                break;
-            case GradeEnum.A:
-                this.gradeImage.sprite = this.gradeA;
-                break;
-            case GradeEnum.B:
-                this.gradeImage.sprite = this.gradeB;
-                break;
-            case GradeEnum.C:
-                this.gradeImage.sprite = this.gradeC;
-                break;
-            default:
-                this.gradeImage.sprite = this.gradeC;
-                break;
-        }
+        this.gradeImage.sprite = GameManager.Instance.GetGradeStamp(grade);
         this.gradeImage.enabled = true;
     }
-
-    //public void AddElement(string leftText, string rightText) {
-    //    GameObject newElement = Instantiate(contentElementPrefab, contentContainer);
-    //}
-
-    //int completedEmails = mails.Count(mail => mail.IsCompleted);
-    //int correctlyReportedScams = 0;
-
-    //foreach (var mail in mails)
-    //{
-    //    if (manager.TryGetMailResolution(mail, out var resolution) &&
-    //        resolution.Outcome == MailOutcome.ReportedScam)
-    //    {
-    //        correctlyReportedScams++;
-    //    }
-    //}
-
-    //var summary = new StringBuilder();
-    //summary.AppendLine($"Emails Handled: {completedEmails}/{mails.Count}");
-    //summary.AppendLine(
-    //    $"Scams Reported Correctly: {correctlyReportedScams}");
-    //summary.AppendLine(
-    //    $"Evidence Score: {manager.CurrentScamReportScore}/" +
-    //    $"{manager.TotalScamReportScore}");
-
-    //summaryText.text = summary.ToString();
-    //summaryContainer.SetActive(true);
-
-
 
     public void GoToMainMenu() {
         if (GameSceneManager.Instance != null) {
@@ -222,5 +178,5 @@ public class SummaryUI : MonoBehaviour {
         }
     }
 
-    public enum GradeEnum : int { F = 0, C = 1, B = 2, A = 3, S = 4 }
 }
+public enum GradeEnum : int { None = -1, F = 0, C = 1, B = 2, A = 3, S = 4 }

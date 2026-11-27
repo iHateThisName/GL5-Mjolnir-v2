@@ -11,10 +11,10 @@ public class GameSceneManager : Singleton<GameSceneManager> {
     [field:SerializeField] public SceneReference levelTwoScene { get; private set; }
     [field:SerializeField] public SceneReference levelThreeScene { get; private set; }
 
-    private SceneReference currentScene;
+    public SceneReference CurrentScene { get; private set; }
 
     public void LoadScene(SceneReference newScene) {
-        this.currentScene = newScene;
+        this.CurrentScene = newScene;
         UnityEngine.SceneManagement.SceneManager.LoadScene(newScene.Path);
     }
 }

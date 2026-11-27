@@ -1,2 +1,21 @@
 fileFormatVersion: 2
 guid: 2704baf3dff76a649821a782d3ba0506
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - summaryContainer: {instanceID: 0}
+  - summaryText: {instanceID: 0}
+  - contentContainer: {instanceID: 0}
+  - contentElementPrefab: {instanceID: 0}
+  - gradeImage: {instanceID: 0}
+  - mainMenuButton: {instanceID: 0}
+  - gradeS: {fileID: 21300000, guid: 8ca7cd411a780494a93a9e61eb1dbb64, type: 3}
+  - gradeA: {fileID: 21300000, guid: 09777814d222fda42ab6efefa82f7e99, type: 3}
+  - gradeB: {fileID: 21300000, guid: be76859cb6332a6419e82814c7c8db7a, type: 3}
+  - gradeC: {fileID: 21300000, guid: 6e37026545db0184586e7003ba84d6b5, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

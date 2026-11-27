@@ -55,5 +55,5 @@ MonoBehaviour:
     asset: {fileID: 102900000, guid: eebd7652ddc9e054389561bd9fd515cd, type: 3}
     guid: eebd7652ddc9e054389561bd9fd515cd
   <levelThreeScene>k__BackingField:
-    asset: {fileID: 0}
-    guid: 00000000000000000000000000000000
+    asset: {fileID: 102900000, guid: 6435809a6b356354ab9c95c22b41bc0f, type: 3}
+    guid: 6435809a6b356354ab9c95c22b41bc0f
