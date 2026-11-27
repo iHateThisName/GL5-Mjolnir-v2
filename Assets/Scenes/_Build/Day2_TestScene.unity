@@ -4074,7 +4074,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 522650345739131665, guid: 90c70f970b7bef1458a4dfe4086ae4f0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.566
+      value: -3.33
       objectReference: {fileID: 0}
     - target: {fileID: 522650345739131665, guid: 90c70f970b7bef1458a4dfe4086ae4f0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5264,6 +5264,10 @@ PrefabInstance:
       propertyPath: onScreenFadedOut.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6747566437209182355, guid: 84bb5581a1e5a1b47af11370f8f4604a, type: 3}
+      propertyPath: lookSensitivity
+      value: 45.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 4659503129076203540, guid: 84bb5581a1e5a1b47af11370f8f4604a, type: 3}
@@ -5650,7 +5654,7 @@ PrefabInstance:
       objectReference: {fileID: 1390192639}
     - target: {fileID: 8950082949217051083, guid: a99b1c4df2b6e8246bf58e38ceec9869, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.532
+      value: 1.14
       objectReference: {fileID: 0}
     - target: {fileID: 8950082949217051083, guid: a99b1c4df2b6e8246bf58e38ceec9869, type: 3}
       propertyPath: m_LocalPosition.y
@@ -6544,52 +6548,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 577288046}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
---- !u!1 &1738565675 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2862991619445028107, guid: 05b3e11dea3c79a45b70a0dc88f1f47d, type: 3}
-  m_PrefabInstance: {fileID: 4655692280279339977}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1738565677 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4129070252047090035, guid: 05b3e11dea3c79a45b70a0dc88f1f47d, type: 3}
-  m_PrefabInstance: {fileID: 4655692280279339977}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1738565675}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e6b93b9111aa74035bd717809a504540, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NpcAnimationController
---- !u!114 &1738565678
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1738565675}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8acd92227f21dfa4eb3fd3e579ea24c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ConditionSignal
-  <conditionState>k__BackingField:
-    Condition: 12
-    ExpectedState: 1
-  OnConditionMet:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1738565677}
-        m_TargetAssemblyTypeName: NpcAnimationController, Assembly-CSharp
-        m_MethodName: isSitting
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1001 &1740685651
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8155,10 +8113,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2862991619445028107, guid: 05b3e11dea3c79a45b70a0dc88f1f47d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1738565678}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 05b3e11dea3c79a45b70a0dc88f1f47d, type: 3}
 --- !u!1001 &5946649590213581784
 PrefabInstance:

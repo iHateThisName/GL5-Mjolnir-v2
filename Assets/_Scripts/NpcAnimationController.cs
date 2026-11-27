@@ -4,7 +4,7 @@ using UnityEngine;
 public class NpcAnimationController : MonoBehaviour
 {
     [SerializeField] private Animator animator;
-
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -34,5 +34,4 @@ public class NpcAnimationController : MonoBehaviour
     {
         animator.SetTrigger("isAtDesk");
     }
-
 }
