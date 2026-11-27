@@ -89,8 +89,8 @@ public static class MailReportScoring
         var expected = mail.IsScam ? UniqueFlags(mail.CorrectRedFlags) : new HashSet<MailRedFlag>();
         var selected = UniqueFlags(selectedFlags);
         int correct = selected.Count(expected.Contains);
-        return new MailReportScore(correct, selected.Count - correct,
-            expected.Count - correct, penalizeIncorrect);
+        return new MailReportScore(correct: correct, incorrect: selected.Count - correct,
+            missed: expected.Count - correct, penalizeIncorrect: penalizeIncorrect);
     }
 
     public static int MaximumFor(MailData mail) =>

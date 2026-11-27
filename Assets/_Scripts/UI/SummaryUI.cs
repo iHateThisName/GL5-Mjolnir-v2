@@ -14,9 +14,16 @@ public class SummaryUI : MonoBehaviour {
     [SerializeField] private RectTransform contentContainer; // Reference to the container for content elements
     [SerializeField] private GameObject contentElementPrefab; // Reference to the prefab for content elements
 
+    [SerializeField] private Image gradeImage;
+
     [Header("Navigation")]
     [SerializeField] private Button mainMenuButton; // Drag your UI Button here in the Inspector
 
+    [Header("Grade Sprites")]
+    [SerializeField] private Sprite gradeS;
+    [SerializeField] private Sprite gradeA;
+    [SerializeField] private Sprite gradeB;
+    [SerializeField] private Sprite gradeC;
 
     private ConditionTracker conditionTracker;
 
@@ -49,6 +56,10 @@ public class SummaryUI : MonoBehaviour {
         }
     }
 
+    private void Awake() {
+        this.summaryContainer.gameObject.SetActive(false);
+        this.gradeImage.enabled = false;
+    }
     private void OnConditionStateChanged(ConditionTracker.ConditionState state) {
         if (state.Condition == ConditionTracker.ConditionEnum.ShowSummary &&
             state.ExpectedState) {
@@ -60,9 +71,7 @@ public class SummaryUI : MonoBehaviour {
     public void DisplayEndOfTheDaySummary() {
         GameManager.Instance.CurrentPlayerState = EnumPlayerState.Summary;
         List<SituationData> allSituations = SituationManager.Instance.Situations;
-        //List<MailData> mails = SituationManager.Instance.Situations.OfType<MailData>().Where(mail => mail != null).Distinct().ToList();
 
-        StringBuilder summary = new StringBuilder();
         int totalEmails = 0;
         int completedEmails = 0;
         int ReportedScams = 0;
@@ -70,7 +79,8 @@ public class SummaryUI : MonoBehaviour {
         int AcceptedLegitimate = 0;
         int ReportedLegitimate = 0;
         int CorrectlyScamReportedOptions = 0;
-        int totalScamEmail = ReportedScams + AcceptedScams + AcceptedLegitimate + ReportedLegitimate;
+        int MissedScamReportedOptions = 0;
+        int InCorrectSeletionOptions = 0;
 
         foreach (SituationData situationData in allSituations) {
 
@@ -82,6 +92,7 @@ public class SummaryUI : MonoBehaviour {
 
                 MailData mailData = situationData as MailData;
                 SituationManager.Instance.TryGetMailResolution(mailData, out MailResolution resolution);
+                if (resolution == null) continue;
 
                 //if (mailData.MailType == CommunicationTypeEnum.Scam) {
                 switch (resolution.Outcome) {
@@ -92,6 +103,8 @@ public class SummaryUI : MonoBehaviour {
                     case MailOutcome.ReportedScam: // This is a scam that the player reported, which is good.
                         ReportedScams++;
                         CorrectlyScamReportedOptions += resolution.EvidenceScore.CorrectSelections;
+                        MissedScamReportedOptions += resolution.EvidenceScore.MissedFlags;
+                        InCorrectSeletionOptions += resolution.EvidenceScore.IncorrectSelections;
                         break;
 
                     case MailOutcome.AcceptedLegitimate: // This is a legitimate email that the player accepted, which is good.
@@ -109,39 +122,72 @@ public class SummaryUI : MonoBehaviour {
             }
 
         }
+        int totalScamEmail = ReportedScams + AcceptedScams;
 
-        summary.AppendLine($"Emails Handled: {completedEmails}/{totalEmails}");
-        summary.AppendLine($"Scams Reported: {ReportedScams}/{totalScamEmail}");
-        //summary.AppendLine($"Scams Accepted: {AcceptedScams}/{totalScamEmail}");
-        summary.AppendLine($"Legitimate Emails Accepted: {AcceptedLegitimate}/{totalEmails}");
-        //summary.AppendLine($"Legitimate Emails Reported: {ReportedLegitimate}/{totalEmails}");
-        summary.AppendLine($"Correctly Reported Scams: {CorrectlyScamReportedOptions}/{totalScamEmail * 5}");
+        GradeEnum gradeEnum = CalculateGrade(totalEmails: totalEmails, totalScamEmail: totalScamEmail, completedEmails: completedEmails, correctlyScamReportedPointsOptions: (totalScamEmail * 5) - MissedScamReportedOptions - InCorrectSeletionOptions);
+        List<(string identifier, string score)> content = new List<(string identifier, string score)> {
+            (identifier: "Emails Handled", score: $"{completedEmails}/{totalEmails}"),
+            (identifier: "Scams Reported", score: $"{ReportedScams}/{totalScamEmail}"),
+            (identifier: "Legitimate Emails Accepted", score: $"{AcceptedLegitimate}/{totalEmails - totalScamEmail}"),
+            (identifier: "Correctly Reported Scams Option", score: $"{(totalScamEmail * 5) - MissedScamReportedOptions - InCorrectSeletionOptions}/{totalScamEmail * 5}"),
+            (identifier: "Missed Reported Scams Option", score: $"{MissedScamReportedOptions}"),
+            (identifier: "Grade", score: $"{gradeEnum}")
+        };
 
-        summary.AppendLine($"Grade: {CalculateGrade(totalEmails, totalScamEmail, completedEmails, CorrectlyScamReportedOptions)}");
-
-        summaryText.text = summary.ToString();
+        PopulateSummaryContent(content);
+        SetGradeImage(gradeEnum);
 
         this.summaryContainer.gameObject.SetActive(true);
+
     }
 
-    public GradeEnum CalculateGrade(int totalEmails, int totalScamEmail, int completedEmails, int correctlyScamReportedOptions) {
+    public GradeEnum CalculateGrade(int totalEmails, int totalScamEmail, int completedEmails, int correctlyScamReportedPointsOptions) {
         float completionRate = (float)completedEmails / totalEmails;
-        float scamReportOptionRate = (float)correctlyScamReportedOptions / (totalScamEmail * 5);
+        float scamReportOptionRate = (float)correctlyScamReportedPointsOptions / (totalScamEmail * 5);
 
         if (completionRate < 0.5f || scamReportOptionRate < 0.5f) {
-            return GradeEnum.F;
-        } else if (completionRate < 0.7f || scamReportOptionRate < 0.7f) {
             return GradeEnum.C;
-        } else if (completionRate < 0.9f || scamReportOptionRate < 0.9f) {
+        } else if (completionRate < 0.7f || scamReportOptionRate < 0.7f) {
             return GradeEnum.B;
-        } else {
+        } else if (completionRate < 0.9f || scamReportOptionRate < 0.9f) {
             return GradeEnum.A;
+        } else {
+            return GradeEnum.S;
+        }
+    }
+    private void PopulateSummaryContent(List<(string identifier, string score)> contents) {
+
+        foreach ((string identifier, string score) content in contents) {
+            SummaryUIElement element = Instantiate(this.contentElementPrefab, this.contentContainer).GetComponent<SummaryUIElement>();
+            element.Initialize(content.identifier, content.score);
         }
     }
 
-    public void AddElement(string leftText, string rightText) {
-        GameObject newElement = Instantiate(contentElementPrefab, contentContainer);
+    private void SetGradeImage(GradeEnum grade) {
+
+        switch (grade) {
+            case GradeEnum.S:
+                this.gradeImage.sprite = this.gradeS;
+                break;
+            case GradeEnum.A:
+                this.gradeImage.sprite = this.gradeA;
+                break;
+            case GradeEnum.B:
+                this.gradeImage.sprite = this.gradeB;
+                break;
+            case GradeEnum.C:
+                this.gradeImage.sprite = this.gradeC;
+                break;
+            default:
+                this.gradeImage.sprite = this.gradeC;
+                break;
+        }
+        this.gradeImage.enabled = true;
     }
+
+    //public void AddElement(string leftText, string rightText) {
+    //    GameObject newElement = Instantiate(contentElementPrefab, contentContainer);
+    //}
 
     //int completedEmails = mails.Count(mail => mail.IsCompleted);
     //int correctlyReportedScams = 0;
@@ -176,5 +222,5 @@ public class SummaryUI : MonoBehaviour {
         }
     }
 
-    public enum GradeEnum : int { F = 0, C = 1, B = 2, A = 3 }
+    public enum GradeEnum : int { F = 0, C = 1, B = 2, A = 3, S = 4 }
 }
