@@ -27,8 +27,6 @@ public class GameManager : Singleton<GameManager>
         this.CurrentPlayerState = this.startingPlayerState;
         SetLookSensitivity(this.LookSensitivity);
         Cursor.visible = false;
-
-        SetPlayerState(this.CurrentPlayerState);
     }
 
     public void TeleportPlayer(Vector3 position, Quaternion rotation)
@@ -62,7 +60,7 @@ public class GameManager : Singleton<GameManager>
 
             case EnumPlayerState.Walking:
                 Cursor.lockState = CursorLockMode.Locked;
-                //Cursor.visible = false;
+                Cursor.visible = false;
                 PlayerRefrenceProvider.Instance.PlayerWalkCamera.gameObject.SetActive(true);
                 Helper.EnableCameraRotation(PlayerRefrenceProvider.Instance.PlayerWalkCamera);
                 PlayerRefrenceProvider.Instance.PlayerCrosshair.enabled = true;
@@ -100,7 +98,7 @@ public class GameManager : Singleton<GameManager>
 
             case EnumPlayerState.Summary:
                 Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true;
+                Cursor.visible = false;
                 PlayerRefrenceProvider.Instance.PlayerCrosshair.enabled = false;
                 Helper.DisableCameraRotation(PlayerRefrenceProvider.Instance.PlayerWalkCamera);
                 break;
