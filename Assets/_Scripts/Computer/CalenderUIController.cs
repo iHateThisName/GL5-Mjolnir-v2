@@ -58,12 +58,14 @@ public class CalenderUIController : MonoBehaviour {
             case 1:
                 Debug.Log("Starting Monday's level...");
                 // Load Monday's level here
+                GameManager.Instance.CurrentPlayerState = EnumPlayerState.Walking;
                 GameSceneManager.Instance.LoadScene(GameSceneManager.Instance.levelOneScene);
                 break;
 
             case 2:
                 Debug.Log("Starting Tuesday's level...");
                 // Load Tuesday's level here
+                GameManager.Instance.CurrentPlayerState = EnumPlayerState.Walking;
                 GameSceneManager.Instance.LoadScene(GameSceneManager.Instance.levelTwoScene);
                 break;
 
