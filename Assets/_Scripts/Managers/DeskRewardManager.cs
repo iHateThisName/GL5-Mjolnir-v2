@@ -2,67 +2,89 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 
-public class DeskRewardManager : Singleton<DeskRewardManager>
+public class DeskRewardManager : MonoBehaviour
 {
-    [Tooltip("Drag up to 5 empty GameObjects positioned around the player's desk here.")]
-    [SerializeField] private List<Transform> spawnPoints = new List<Transform>();
+    public static DeskRewardManager Instance { get; private set; }
+
+    [Tooltip("Drag the 5 pre-placed reward GameObjects from the Hierarchy here in unlock order.")]
+    [SerializeField] private List<GameObject> deskRewards = new List<GameObject>();
 
     [Header("Audio")]
     [Tooltip("The sound effect to play when a reward pops onto the desk.")]
     [SerializeField] private AudioClip popSoundEffect;
     [SerializeField, Range(0f, 1f)] private float popVolume = 0.8f;
 
-    private int currentSpawnIndex = 0;
+    private readonly Dictionary<GameObject, Vector3> originalScales = new Dictionary<GameObject, Vector3>();
 
-    public void SpawnReward(GameObject prefab)
+    private void Awake()
     {
-        if (prefab == null || this.spawnPoints.Count == 0) return;
+        Instance = this;
 
-        if (this.currentSpawnIndex >= this.spawnPoints.Count)
+        if (this.deskRewards == null) return;
+
+        foreach (GameObject reward in this.deskRewards)
         {
-            this.currentSpawnIndex = 0;
+            if (reward == null) continue;
+
+            this.originalScales[reward] = reward.transform.localScale;
+            reward.SetActive(false);
         }
+    }
 
-        Transform targetPoint = this.spawnPoints[this.currentSpawnIndex];
-
-        foreach (Transform child in targetPoint)
+    private void OnDestroy()
+    {
+        if (Instance == this)
         {
-            child.DOKill();
-            Destroy(child.gameObject);
+            Instance = null;
         }
+    }
 
-        // Spawn DIRECTLY as a child of the target point.
-        GameObject newReward = Instantiate(prefab, targetPoint);
+    public void SpawnNextReward()
+    {
+        if (this.deskRewards == null || this.deskRewards.Count == 0) return;
 
-        newReward.transform.localPosition = Vector3.zero;
-        newReward.transform.localRotation = Quaternion.identity;
+        GameObject targetReward = this.FindNextHiddenReward();
+        if (targetReward == null) return;
 
-        Vector3 targetScale = newReward.transform.localScale;
-        newReward.transform.localScale = Vector3.zero;
+        Vector3 targetScale = this.originalScales.TryGetValue(targetReward, out Vector3 savedScale)
+            ? savedScale
+            : targetReward.transform.localScale;
 
-        // Play the pop sound effect using the AudioManager pool
+        targetReward.transform.DOKill();
+        targetReward.transform.localScale = Vector3.zero;
+        targetReward.SetActive(true);
+
         if (AudioManager.Instance != null && this.popSoundEffect != null)
         {
             AudioManager.Instance.PlaySFX(this.popSoundEffect, this.popVolume);
         }
 
-        newReward.transform.DOScale(targetScale, 0.5f).SetEase(Ease.OutBack).SetUpdate(true);
-
-        this.currentSpawnIndex++;
-
-        Debug.Log($"Spawned reward at desk position {this.currentSpawnIndex} / {this.spawnPoints.Count}");
+        targetReward.transform.DOScale(targetScale, 0.5f).SetEase(Ease.OutBack).SetUpdate(true);
     }
 
     public void ClearAllRewards()
     {
-        this.currentSpawnIndex = 0;
-        foreach (Transform point in this.spawnPoints)
+        if (this.deskRewards == null) return;
+
+        foreach (GameObject reward in this.deskRewards)
         {
-            foreach (Transform child in point)
+            if (reward == null) continue;
+
+            reward.transform.DOKill();
+            reward.SetActive(false);
+        }
+    }
+
+    private GameObject FindNextHiddenReward()
+    {
+        foreach (GameObject reward in this.deskRewards)
+        {
+            if (reward != null && !reward.activeSelf)
             {
-                child.DOKill();
-                Destroy(child.gameObject);
+                return reward;
             }
         }
+
+        return null;
     }
 }

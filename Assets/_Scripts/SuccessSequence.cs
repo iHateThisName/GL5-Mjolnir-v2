@@ -27,7 +27,6 @@ public class SuccessSequence : MonoBehaviour
 
     private void OnConditionStateChanged(ConditionTracker.ConditionState state)
     {
-        // YOU WILL NEED TO ADD THIS ENUM TO ConditionTracker.cs!
         if (state.Condition == ConditionTracker.ConditionEnum.HasHandledMailCorrectly && state.ExpectedState)
         {
             MailData successMail = null;
@@ -79,10 +78,10 @@ public class SuccessSequence : MonoBehaviour
         }
         if (this.npcDialogue != null) this.npcDialogue.OnDialogueEnded -= this.OnDialogueEnded;
 
-        // 3. NOW spawn the prefab quietly on their home desk
-        if (successMail != null && successMail.RewardPrefab != null && DeskRewardManager.Instance != null)
+        // 3. Reveal the next pre-placed reward on their home desk
+        if (DeskRewardManager.Instance != null)
         {
-            DeskRewardManager.Instance.SpawnReward(successMail.RewardPrefab);
+            DeskRewardManager.Instance.SpawnNextReward();
         }
 
         // 4. Return control

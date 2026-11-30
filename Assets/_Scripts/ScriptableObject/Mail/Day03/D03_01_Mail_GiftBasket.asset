@@ -35,7 +35,7 @@ MonoBehaviour:
   actionButtonLabel: APPROVE ORDER
   hoverPreviewUrl: https://intranet.mjolnir-office.no/ord510
   isScam: 0
-  correctRedFlags: 020000000000000001000000i
+  correctRedFlags: 
   feedbackReplyText: 
   annotatedEmailBody:
   - "Dear Courtnie,\r\n\r\nDuring our automated review of the Q3 2026 VAT filings, a discrepancy of 42,500 NOK was identified for Mjolnir AS. \r\n\r\n<mark=#ff000066>To avoid daily penalty fees or a formal corporate audit</mark>, please log in to the enterprise portal using the secure link below to review the flagged invoices and amend the filing <mark=#ff000066>within 3 business days.</mark>\r\n\r\n<u><color=#0645AD><link=\"SkatteetatenVAT\"><mark=#ff000066>https://altinn.skatteetaten-innlogging.no/auth</mark></link></color></u>\r\n\r\nMed vennlig hilsen,\r\nSkatteetaten"
