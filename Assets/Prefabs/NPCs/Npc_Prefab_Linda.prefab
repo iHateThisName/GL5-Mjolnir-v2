@@ -137,6 +137,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcAnimationController
   animator: {fileID: 2526393772203456657}
+  stateOnEnable: 0
 --- !u!1 &5583761562695902450
 GameObject:
   m_ObjectHideFlags: 0
@@ -170,6 +171,7 @@ Transform:
   - {fileID: 569568452739962497}
   - {fileID: 2895977045772630389}
   - {fileID: 8587038899747621741}
+  - {fileID: 4512295497587210538}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6987051598050439910
@@ -297,6 +299,59 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldInteractable
   hoverText: 
+--- !u!1 &8010749074472891649
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4512295497587210538}
+  - component: {fileID: 4571963175347096666}
+  m_Layer: 0
+  m_Name: NPCSituationStageController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4512295497587210538
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8010749074472891649}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalPosition: {x: 0.54968, y: 1.0450499, z: 2.3554516}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 270713608875795652}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4571963175347096666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8010749074472891649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a1ed6dabe96b1c4dadb0d35380473c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NpcSituationStageController
+  npcToMove: {fileID: 270713608875795652}
+  animationController: {fileID: 0}
+  dialogueSystem: {fileID: 767814351370504783}
+  workstationChair: {fileID: 0}
+  defaultTransform: {fileID: 270713608875795652}
+  defaultAnimation: 3
+  defaultDialogue: {fileID: 0}
+  disableInteractionInDefaultState: 0
+  stages: []
 --- !u!1001 &3731669972566032491
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -600,6 +655,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 959945d497bdb3249b0d8fcb8a712ec6, type: 3}
+--- !u!114 &767814351370504783 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9143076724907504305, guid: 959945d497bdb3249b0d8fcb8a712ec6, type: 3}
+  m_PrefabInstance: {fileID: 8378217870477375742}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 137ccdb7b90361841a492686f5c7f202, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSystemV0
 --- !u!4 &2895977045772630389 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6662507222227239307, guid: 959945d497bdb3249b0d8fcb8a712ec6, type: 3}

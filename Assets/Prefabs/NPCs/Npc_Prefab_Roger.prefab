@@ -147,15 +147,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a1ed6dabe96b1c4dadb0d35380473c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcSituationStageController
-  npcToMove: {fileID: 0}
-  animationController: {fileID: 0}
-  dialogueSystem: {fileID: 0}
+  npcToMove: {fileID: 301518601719056001}
+  animationController: {fileID: 6999846958851394915}
+  dialogueSystem: {fileID: 9138764797462633642}
   workstationChair: {fileID: 0}
   defaultTransform: {fileID: 0}
   defaultAnimation: 3
-  defaultDialogue: {fileID: 0}
+  defaultDialogue: {fileID: 11400000, guid: 24a399f63b8274948b33b2a551516311, type: 2}
   disableInteractionInDefaultState: 0
-  stages: []
+  stages:
+  - stageName: StandUp
+    triggerSituation: {fileID: 11400000, guid: aff43a53683bca94e835f85cd56f9731, type: 2}
+    triggerWhen: 2
+    targetTransform: {fileID: 0}
+    animation: 1
+    newDialogue: {fileID: 11400000, guid: 93ae883dfd5c05e43a3803860fa047ef, type: 2}
+    disableInteraction: 0
+    onStageApplied:
+      m_PersistentCalls:
+        m_Calls: []
+  - stageName: SitDown
+    triggerSituation: {fileID: 11400000, guid: ff7ea2d194fe40f489bb3b353a92eb7f, type: 2}
+    triggerWhen: 2
+    targetTransform: {fileID: 0}
+    animation: 3
+    newDialogue: {fileID: 11400000, guid: 93ae883dfd5c05e43a3803860fa047ef, type: 2}
+    disableInteraction: 1
+    onStageApplied:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!1 &5120075170930721910
 GameObject:
   m_ObjectHideFlags: 0
@@ -424,6 +444,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6662507222227239307, guid: 959945d497bdb3249b0d8fcb8a712ec6, type: 3}
   m_PrefabInstance: {fileID: 14023167691075099}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &9138764797462633642 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9143076724907504305, guid: 959945d497bdb3249b0d8fcb8a712ec6, type: 3}
+  m_PrefabInstance: {fileID: 14023167691075099}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 137ccdb7b90361841a492686f5c7f202, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSystemV0
 --- !u!1001 &1931712120499080852
 PrefabInstance:
   m_ObjectHideFlags: 0
