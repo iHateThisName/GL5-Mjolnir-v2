@@ -344,10 +344,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcSituationStageController
   npcToMove: {fileID: 270713608875795652}
-  animationController: {fileID: 0}
+  animationController: {fileID: 7933138506416228087}
   dialogueSystem: {fileID: 767814351370504783}
   workstationChair: {fileID: 0}
-  defaultTransform: {fileID: 270713608875795652}
+  defaultTransform: {fileID: 0}
   defaultAnimation: 3
   defaultDialogue: {fileID: 0}
   disableInteractionInDefaultState: 0
