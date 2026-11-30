@@ -40,6 +40,8 @@ public class FeedbackUIController : MonoBehaviour {
 
     private void OnSituationStateChange(SituationData data) {
         if (!data.IsCompleted) return;
+        TaskData taskData = data as TaskData;
+        if (taskData == null || taskData.TaskType != TaskData.TaskTypeEnum.Main) return;
         SituationManager.SituationStateEnum situationStateEnum = data.SituationStateEnum;
 
         this.feedbackImage.DOFade(1f, 0.5f).OnComplete(() => {
