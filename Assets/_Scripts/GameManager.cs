@@ -4,8 +4,8 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class GameManager : Singleton<GameManager> {
-    protected override bool IsPersistent => true;
+[DefaultExecutionOrder(-10)]
+public class GameManager : PersistentSingleton<GameManager> {
     [Header("Grade Sprites")]
     [field: SerializeField] public Sprite GradeS { get; private set; }
     [field: SerializeField] public Sprite GradeA { get; private set; }
@@ -124,7 +124,7 @@ public class GameManager : Singleton<GameManager> {
     }
 
     public void SetLookSensitivity(float newSensitivity) {
-        CinemachineInputAxisController axisController = PlayerRefrenceProvider.instance.PlayerWalkCamera.GetComponent<CinemachineInputAxisController>();
+        CinemachineInputAxisController axisController = PlayerRefrenceProvider.Instance.PlayerWalkCamera.GetComponent<CinemachineInputAxisController>();
         if (axisController == null) return;
         string xLookName = "Look X (Pan)";
         string yLookName = "Look Y (Tilt)";

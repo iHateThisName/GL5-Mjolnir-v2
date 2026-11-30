@@ -19,8 +19,7 @@ using UnityEngine.Pool;
 ///   return it when finished.
 /// </summary>
 [DefaultExecutionOrder(-10)]
-public class AudioManager : Singleton<AudioManager> {
-    protected override bool IsPersistent => true; // Make it a perssistent singelton.
+public class AudioManager : PersistentSingleton<AudioManager> {
 
     // Need to soudtrack sources to be able to crossfade between them
     [SerializeField] private AudioSource soundTrackSource1;

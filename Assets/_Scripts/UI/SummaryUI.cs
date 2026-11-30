@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -86,11 +87,12 @@ public class SummaryUI : MonoBehaviour {
 
 
             if (situationData is MailData) {
+                MailData mailData = situationData as MailData;
+                if (mailData.TaskType == TaskData.TaskTypeEnum.None) continue;
                 totalEmails++;
                 if (situationData.IsCompleted) completedEmails++;
                 // Mail
 
-                MailData mailData = situationData as MailData;
                 SituationManager.Instance.TryGetMailResolution(mailData, out MailResolution resolution);
                 if (resolution == null) continue;
 

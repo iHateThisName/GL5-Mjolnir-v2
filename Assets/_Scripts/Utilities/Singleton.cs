@@ -41,8 +41,7 @@ public abstract partial class Singleton<T> : MonoBehaviour where T : Component {
                         if (prefabReference != null) {
                             instance = Instantiate(prefabReference);
                             instance.name = $"{typeof(T).Name} Reference-Generated";
-                        }
-                        if (instance == null) {
+                        } else {
                             GameObject go = new GameObject(typeof(T).Name + " Auto-Generated");
                             instance = go.AddComponent<T>();
 

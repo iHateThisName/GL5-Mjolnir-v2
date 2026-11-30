@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// Author: https://github.com/iHateThisName
 /// </summary>
-public class GameSceneManager : Singleton<GameSceneManager> {
+public class GameSceneManager : PersistentSingleton<GameSceneManager> {
     [field:SerializeField] public SceneReference mainMenuScene { get; private set; }
 
     [Header("Level/Day Scenes")]
