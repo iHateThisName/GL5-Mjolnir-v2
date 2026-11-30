@@ -162,6 +162,10 @@ public class ConditionTracker : Singleton<ConditionTracker> {
         IsRogerUniqueDialogue02Done = 27,
         //Final Promotion
         FinalMeeting = 28,
+
+        //SideTasks
+        IsMicrowaveOnFire = 29,
+        IsHamsterMissing = 30,
     }
 
     /// <summary>
