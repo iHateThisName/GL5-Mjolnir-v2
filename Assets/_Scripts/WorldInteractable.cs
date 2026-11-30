@@ -1,10 +1,10 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 /// <summary>
 /// Author: https://github.com/iHateThisName
 /// </summary>
 public class WorldInteractable : MonoBehaviour, IInteractable {
-
     public event System.Action OnInteract;
     private static bool isInteractable = true;
     [SerializeField] private string hoverText = string.Empty;
