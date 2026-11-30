@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 293c26fbbb335f548ace3678e3477c41
+guid: e715b04f6763f7941ac8050a681cbba0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8669663490832616631
-    second: HellCoLogo_0
+      213: 567136782946148190
+    second: HellCoLogo1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: HellCoLogo_0
+      name: HellCoLogo1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 2511
-        height: 810
+        width: 2048
+        height: 660
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7bc4045d205d05870800000000000000
-      internalID: 8669663490832616631
+      spriteID: e5f109636efded700800000000000000
+      internalID: 567136782946148190
       vertices: []
       indices: 
       edges: []
