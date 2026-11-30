@@ -203,13 +203,12 @@ public class MailSelectedController : MonoBehaviour
             else if (string.IsNullOrWhiteSpace(CurrentMail.DisplayName))
             {
                 // If there is no display name, just show the email normally
-                selectedMailSender.text = CurrentMail.EmailAddress;
+                selectedMailSender.text = $"From: {CurrentMail.EmailAddress}";
             }
             else
             {
-                // Wraps the display name in a link tag. 
-                // E.g., <link="Hover_hacker@evil.com">Boss</link>
-                selectedMailSender.text = $"<link=\"Hover_{CurrentMail.EmailAddress}\">{CurrentMail.DisplayName}</link>";
+                // Wraps only the display name in the link tag so hovering "From:" doesn't trigger the tooltip
+                selectedMailSender.text = $"From: <link=\"Hover_{CurrentMail.EmailAddress}\">{CurrentMail.DisplayName}</link>";
             }
         }
 
