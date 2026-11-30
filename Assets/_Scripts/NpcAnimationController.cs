@@ -1,37 +1,86 @@
-using System.Diagnostics.Contracts;
 using UnityEngine;
 
 public class NpcAnimationController : MonoBehaviour
 {
+    public enum DefaultAnimationState
+    {
+        None,
+        Idle,
+        Sitting,
+        AtDesk
+    }
+
     [SerializeField] private Animator animator;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [Tooltip("Optional: forces this animation every time the NPC is enabled (e.g., set to Sitting for meeting-room NPCs).")]
+    [SerializeField] private DefaultAnimationState stateOnEnable = DefaultAnimationState.None;
+
+    private string lastTrigger;
+
+    private void Awake()
     {
-        animator.GetComponent<Animator>();
+        if (this.animator == null)
+        {
+            this.animator = this.GetComponentInChildren<Animator>();
+        }
+
+        if (this.animator != null)
+        {
+            this.animator.keepAnimatorStateOnDisable = true;
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnEnable()
     {
-        
+        if (this.animator == null) return;
+
+        if (this.stateOnEnable != DefaultAnimationState.None)
+        {
+            this.ApplyTrigger(this.GetTriggerForState(this.stateOnEnable));
+        }
+        else if (!string.IsNullOrEmpty(this.lastTrigger))
+        {
+            this.ApplyTrigger(this.lastTrigger);
+        }
     }
 
-    [ContextMenu("Play idle")] 
+    [ContextMenu("Play idle")]
     public void isIdle()
     {
-        animator.SetTrigger("isIdle");
+        this.ApplyTrigger("isIdle");
     }
 
     [ContextMenu("Play sitting")]
     public void isSitting()
     {
-        animator.SetTrigger("isSitting");
+        this.ApplyTrigger("isSitting");
     }
 
     [ContextMenu("Is at desk")]
     public void isAtDesk()
     {
-        animator.SetTrigger("isAtDesk");
+        this.ApplyTrigger("isAtDesk");
+    }
+
+    private void ApplyTrigger(string triggerName)
+    {
+        this.lastTrigger = triggerName;
+
+        if (this.animator == null || !this.animator.isActiveAndEnabled) return;
+
+        this.animator.ResetTrigger("isIdle");
+        this.animator.ResetTrigger("isSitting");
+        this.animator.ResetTrigger("isAtDesk");
+        this.animator.SetTrigger(triggerName);
+    }
+
+    private string GetTriggerForState(DefaultAnimationState state)
+    {
+        return state switch
+        {
+            DefaultAnimationState.Idle => "isIdle",
+            DefaultAnimationState.Sitting => "isSitting",
+            DefaultAnimationState.AtDesk => "isAtDesk",
+            _ => string.Empty
+        };
     }
 }

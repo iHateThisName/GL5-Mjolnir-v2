@@ -27,7 +27,7 @@ MonoBehaviour:
   - Condition: 29
     ExpectedState: 1
   initialState: 1
-  taskType: 0
+  taskType: 1
   displayName: Valhall Law Firm
   emailAddress: purchasing@valhall-law.no
   emailHeader: 'Urgent Order: 200 Heavy Duty Staplers'

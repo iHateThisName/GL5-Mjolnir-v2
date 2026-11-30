@@ -24,14 +24,14 @@ MonoBehaviour:
   - Condition: 11
     ExpectedState: 1
   initialState: 0
-  taskType: 0
+  taskType: 1
   displayName: Posten
   emailAddress: support@posten-tracking-no.xyz
   emailHeader: 'Customs Fee Required: Gym Equipment'
   emailBody:
   - 'Your gym equipment shipment is awaiting release. Pay the 49 NOK customs fee using the payment link below.
 
-    
+
 
     <u><color=#0645AD><link="CustomsFeeScam">https://posten-toll-delivery.no/release-package</link></color></u>'
   difficulty: 0

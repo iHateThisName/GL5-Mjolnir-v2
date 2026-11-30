@@ -24,7 +24,7 @@ MonoBehaviour:
   - Condition: 11
     ExpectedState: 1
   initialState: 0
-  taskType: 0
+  taskType: 1
   displayName: The Boss (CEO)
   emailAddress: boss@mj0lnir-office.no
   emailHeader: Updated Salary Bonus Sheet
@@ -44,7 +44,7 @@ MonoBehaviour:
   annotatedEmailBody:
   - 'Your Q3 bonus is ready. <mark=#ff000066>Log in with your corporate credentials</mark> using the link below to claim it.
 
-    
+
 
     <u><color=#0645AD><link="FakeBossBonus"><mark=#ff000066>http://mj0lnir-login-steal.xyz/auth</mark></link></color></u>'
   annotatedEmailAddress: boss@<color=#FF5050>mj0lnir-office.no</color>

@@ -28,14 +28,14 @@ MonoBehaviour:
   - Condition: 6
     ExpectedState: 1
   initialState: 0
-  taskType: 0
+  taskType: 1
   displayName: Bifrost High School
   emailAddress: admin@bifrost-vgs.no
   emailHeader: Invoice Inquiry
   emailBody:
   - 'Please review our updated school budget before confirming the paper order. The document is available below.
 
-    
+
 
     <u><color=#0645AD><link="BifrostBudget">https://bifrost-vgs.no/documents/budget-Q4-2026.pdf</link></color></u>'
   difficulty: 0
@@ -49,7 +49,7 @@ MonoBehaviour:
   annotatedEmailBody:
   - 'Please review our updated school budget before confirming the paper order. The document is available below.
 
-    
+
 
     <u><color=#0645AD><link="BifrostBudget"><mark=#ff000066>http://free-robux-malware-download.net/hack</mark></link></color></u>'
   annotatedEmailAddress: admin@bifrost-vgs.no
