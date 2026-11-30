@@ -2212,6 +2212,10 @@ PrefabInstance:
       value: 4217
       objectReference: {fileID: 0}
     - target: {fileID: 2652184637171393002, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2652184637171393002, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: ea87ec3dc9d86144d8e9b0ce047a5436, type: 2}
@@ -2731,6 +2735,26 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1831518296}
+    - target: {fileID: 7921075504605758317, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e319c004bb299bf42adb5c1f7837ab9e, type: 3}
+    - target: {fileID: 7921075504605758317, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7921075504605758317, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7921075504605758317, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7921075504605758317, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
+      propertyPath: m_PreserveAspect
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7968332722274392847, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
