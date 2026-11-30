@@ -146,10 +146,6 @@ public class CalenderUIController : MonoBehaviour {
                 this.titleTextInformation.text = "Monday";
                 information.AppendLine("The first day of work after the inccident.");
                 information.AppendLine("I hope Gerald will be ok.");
-                information.AppendLine("...");
-                information.AppendLine("");
-                information.AppendLine("Well, back to work after the weekend.");
-                information.AppendLine("Everyone is probobly a bit slow today.");
                 information.AppendLine("So not much stress today, i hope.");
                 break;
             case 2:
