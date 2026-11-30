@@ -20,7 +20,7 @@ MonoBehaviour:
   resultingSuccessConditions: []
   resultingFailedConditions: []
   initialState: 0
-  taskType: 1
+  taskType: 2
   calllType: 1
   conversationAudio: {fileID: 8300000, guid: b26c1db69b15e3a41a276bf8f5e626e6, type: 3}
   characterName: Courtnie

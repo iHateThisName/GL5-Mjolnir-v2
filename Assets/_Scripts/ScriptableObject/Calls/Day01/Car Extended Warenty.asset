@@ -20,10 +20,9 @@ MonoBehaviour:
   resultingSuccessConditions: []
   resultingFailedConditions: []
   initialState: 0
-  taskType: 0
+  taskType: 2
   calllType: 0
   conversationAudio: {fileID: 8300000, guid: dbbc602e02074c342a741b6aaee48182, type: 3}
-  responesOptionOneAudio: {fileID: 0}
-  buttonTextOptionOne: Option 1
-  responesOptionTwoAudio: {fileID: 0}
-  buttonTextOptionTwo: Option 2
+  characterName: 
+  portrait: {fileID: 0}
+  subtitiles: []

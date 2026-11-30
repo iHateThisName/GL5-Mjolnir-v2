@@ -23,7 +23,7 @@ MonoBehaviour:
   - Condition: 12
     ExpectedState: 1
   initialState: 1
-  taskType: 0
+  taskType: 1
   displayName: Courtnie
   emailAddress: courtnie@mjolnir-office.no
   emailHeader: 'URGENT: Action Required for VIP Client Gift Basket!!!'

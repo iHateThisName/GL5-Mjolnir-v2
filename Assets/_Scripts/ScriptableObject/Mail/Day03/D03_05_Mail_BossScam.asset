@@ -28,7 +28,7 @@ MonoBehaviour:
   - Condition: 6
     ExpectedState: 1
   initialState: 0
-  taskType: 0
+  taskType: 1
   displayName: The Boss (CEO)
   emailAddress: boss@mjolnir-office.no
   emailHeader: Q4 Performance & Security Review

@@ -24,7 +24,7 @@ MonoBehaviour:
   - Condition: 11
     ExpectedState: 1
   initialState: 0
-  taskType: 0
+  taskType: 1
   displayName: Norsk Pensjon
   emailAddress: varsel@norskpensjon-konto.no
   emailHeader: 'Urgent: Scheduled Transfer of Your Egen Pensjonskonto (EPK)'

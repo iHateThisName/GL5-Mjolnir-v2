@@ -9,7 +9,7 @@ public class WorldInteractable : MonoBehaviour, IInteractable {
     private static bool isInteractable = true;
     [SerializeField] private string hoverText = string.Empty;
 
-    public string HoverText() => this.hoverText;
+    public string HoverText() => this.isActiveAndEnabled ? this.hoverText : string.Empty;
     public void Interact(GameObject interactor) {
         if (!isInteractable || !isActiveAndEnabled) return;
 

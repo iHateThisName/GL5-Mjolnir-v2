@@ -24,7 +24,7 @@ MonoBehaviour:
   - Condition: 12
     ExpectedState: 1
   initialState: 0
-  taskType: 0
+  taskType: 1
   displayName: Nordic Bakery
   emailAddress: orders@nordicbakery.no
   emailHeader: 'Urgent: Friday Pastry & Napkin Delivery Confirmation'
