@@ -58,7 +58,7 @@ public class MovementController : MonoBehaviour {
         HandleMove(this.moveInput);
     }
     private void OnInteract(InputAction.CallbackContext context) {
-        if (IsPointerOverUI()) {
+        if (CrosshairController.IsHoveringButton(out string _)) {
             // If the pointer is over a UI element, check if it's a button and get the hover text from it
             return; // Return true if hovering over a button, otherwise false
         }
@@ -90,16 +90,5 @@ public class MovementController : MonoBehaviour {
         this.characterController.Move(
             this.moveSpeed * Time.deltaTime * moveDirection
         );
-    }
-
-    private bool IsPointerOverUI() {
-        PointerEventData eventData = new PointerEventData(EventSystem.current) {
-            position = Mouse.current.position.ReadValue()
-        };
-
-        List<RaycastResult> results = new();
-        EventSystem.current.RaycastAll(eventData, results);
-
-        return results.Count > 0;
     }
 }

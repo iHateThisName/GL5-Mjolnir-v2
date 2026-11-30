@@ -119,7 +119,7 @@ public class CrosshairController : MonoBehaviour {
         return false;
     }
 
-    private bool IsHoveringButton(out string hoverText) {
+    public static bool IsHoveringButton(out string hoverText) {
         hoverText = string.Empty;
 
         PointerEventData pointerData =
