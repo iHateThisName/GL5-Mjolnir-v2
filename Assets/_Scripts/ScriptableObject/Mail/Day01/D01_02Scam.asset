@@ -51,10 +51,20 @@ MonoBehaviour:
   correctRedFlags: 0000000001000000i
   feedbackReplyText: (Your smarter then that)
   annotatedEmailBody:
-  - 
-  annotatedEmailAddress: 
+  - '<mark=#ff000066>YOUR OUR LOCKY CUSTOMER!!!</mark>
+
+    
+
+    YOU get to <mark=#ff000066>partisipatd0e in hour GIVE MUNAY TO PEOPLE</mark> program. Just Click the link below and you will <mark=#ff000066>resive</mark>
+
+    <mark=#ff000066>$ 1 000 0000 $</mark>
+
+    
+
+    <u><color=#0645AD><link="GetScamed&LooseMoney.scam"><mark=#ff000066>https://GetFreeMoney.scam</mark></link></color></u>'
+  annotatedEmailAddress: <color=#FF5050>GetScamed&LooseMoney.scam</color>
   ruinedCoworkerPrefab: {fileID: 0}
-  scoldingDialogue: {fileID: 0}
+  scoldingDialogue: {fileID: 11400000, guid: 2500f56d092562245bfc3a7237b9a7a5, type: 2}
   falseReportDialogue: {fileID: 0}
-  successDialogue: {fileID: 0}
+  successDialogue: {fileID: 11400000, guid: 91289156b8ed99c44a8d81d7216ca3ba, type: 2}
   rewardPrefab: {fileID: 0}

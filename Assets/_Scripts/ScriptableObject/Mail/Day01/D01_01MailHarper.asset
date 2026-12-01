@@ -32,7 +32,7 @@ MonoBehaviour:
   emailAddress: Harper.Intern@mjolnir-office.no
   emailHeader: Last weeks recap
   emailBody:
-  - 'Hei
+  - 'Hey
 
 
     Heres the recap of last week:
@@ -58,6 +58,6 @@ MonoBehaviour:
   annotatedEmailAddress: 
   ruinedCoworkerPrefab: {fileID: 0}
   scoldingDialogue: {fileID: 0}
-  falseReportDialogue: {fileID: 0}
-  successDialogue: {fileID: 0}
+  falseReportDialogue: {fileID: 11400000, guid: b1310bb341475294ba06e8d73fa4e7fd, type: 2}
+  successDialogue: {fileID: 11400000, guid: 7b43f1f4d7220bd4c943d1bfe2d8f433, type: 2}
   rewardPrefab: {fileID: 0}
