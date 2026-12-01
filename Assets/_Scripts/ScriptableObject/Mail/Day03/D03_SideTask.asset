@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 512e690ce28917a41ac9e284534f322b, type: 3}
+  m_Name: D03_SideTask
+  m_EditorClassIdentifier: Assembly-CSharp::MailData
+  situationName: PopUps
+  parentSituation: {fileID: 11400000, guid: 3a8f694e9723aba4bba2d413e3f49abe, type: 2}
+  requiredSituations:
+  - {fileID: 11400000, guid: 3a8f694e9723aba4bba2d413e3f49abe, type: 2}
+  requiredConditions: []
+  resultingSuccessConditions:
+  - Condition: 32
+    ExpectedState: 1
+  resultingFailedConditions:
+  - Condition: 32
+    ExpectedState: 1
+  initialState: 0
+  taskType: 2
+  displayName: Eklefno2o3_"fdow
+  emailAddress: lp*tD/#ViQ!(;@Hack3r.L0L
+  emailHeader: "Voie/\xA4n3o2)(#n:34*e"
+  emailBody:
+  - "MCvp)#5LO\xA4%\xA4O\xD8%()FWdW\n#NR)U=CI\" opJDW)#Hpi98#H\n#NR()mPJ\"94j=\xC5J\")Hpf\nFN#9p)(#R()=(JFjp93P9"
+  difficulty: 0
+  mailType: 0
+  attachmentFiles:
+  - "#RNFIOc9=RN(pn8P)=#\"N)E29p3rh)8f)(#H\xA4"
+  actionButtonLabel: ACTION
+  hoverPreviewUrl: )NP#(pmRJ#pmh(H()ph98h9)/#O#R(/h9peA3r89P
+  isScam: 0
+  correctRedFlags: 
+  feedbackReplyText: 
+  annotatedEmailBody: []
+  annotatedEmailAddress: 
+  ruinedCoworkerPrefab: {fileID: 0}
+  scoldingDialogue: {fileID: 0}
+  falseReportDialogue: {fileID: 0}
+  successDialogue: {fileID: 0}
+  rewardPrefab: {fileID: 0}

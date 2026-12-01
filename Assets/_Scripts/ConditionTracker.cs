@@ -167,6 +167,7 @@ public class ConditionTracker : Singleton<ConditionTracker> {
         IsMicrowaveOnFire = 29,
         IsHamsterMissing = 30,
         IsHoldingHamster = 31,
+        IsHackedPopUp = 32,
     }
 
     /// <summary>
