@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 512e690ce28917a41ac9e284534f322b, type: 3}
-  m_Name: D1_Mail2
+  m_Name: D01_03_MailLinda
   m_EditorClassIdentifier: Assembly-CSharp::MailData
   situationName: Linda's Concirns
   parentSituation: {fileID: 0}
