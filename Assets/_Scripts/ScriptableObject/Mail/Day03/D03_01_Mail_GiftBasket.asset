@@ -28,17 +28,28 @@ MonoBehaviour:
   emailAddress: courtnie@mjolnir-office.no
   emailHeader: 'URGENT: Action Required for VIP Client Gift Basket!!!'
   emailBody:
-  - "Hey,\nI need you to validate this budget allocation ASAP. The Nordic Bakery anniversary is literally tomorrow and we still haven't sent the basket... \nPlease click the link below to authorize the funds immediately so I can process the order. Do not ignore this or I will have to tell our Boss!\n\n<u><color=#0645AD><link=\"CourtnieGiftBasket\">Log in to Enterprise Portal</link></color></u>\n\nThx,\nCourtnie"
+  - 'Hey,
+
+    I need you to validate this budget allocation ASAP. The Nordic Bakery anniversary is literally tomorrow and we still haven''t sent the basket...
+
+    Please open and approve the budget sheet attached below immediately so I can process the order. Do not ignore this or I will have to tell our Boss!
+
+    
+
+    Thx,
+
+    Courtnie'
   difficulty: 0
   mailType: 1
-  attachmentFiles: []
+  attachmentFiles:
+  - GiftBasket_Budget_Q4.pdf
   actionButtonLabel: APPROVE ORDER
   hoverPreviewUrl: https://intranet.mjolnir-office.no/ord510
   isScam: 0
   correctRedFlags: 
   feedbackReplyText: 
   annotatedEmailBody:
-  - "Dear Courtnie,\r\n\r\nDuring our automated review of the Q3 2026 VAT filings, a discrepancy of 42,500 NOK was identified for Mjolnir AS. \r\n\r\n<mark=#ff000066>To avoid daily penalty fees or a formal corporate audit</mark>, please log in to the enterprise portal using the secure link below to review the flagged invoices and amend the filing <mark=#ff000066>within 3 business days.</mark>\r\n\r\n<u><color=#0645AD><link=\"SkatteetatenVAT\"><mark=#ff000066>https://altinn.skatteetaten-innlogging.no/auth</mark></link></color></u>\r\n\r\nMed vennlig hilsen,\r\nSkatteetaten"
+  - 
   annotatedEmailAddress: 
   ruinedCoworkerPrefab: {fileID: 0}
   scoldingDialogue: {fileID: 0}

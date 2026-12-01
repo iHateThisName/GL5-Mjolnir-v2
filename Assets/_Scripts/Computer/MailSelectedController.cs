@@ -245,8 +245,14 @@ public class MailSelectedController : MonoBehaviour
         {
             if (attachmentButtonText != null)
             {
-                attachmentButtonText.text = CurrentMail.AttachmentFiles[0];
+                attachmentButtonText.richText = true;
+                string fileName = CurrentMail.AttachmentFiles[0];
+
+                attachmentButtonText.text = string.IsNullOrWhiteSpace(CurrentMail.HoverPreviewUrl)
+                    ? fileName
+                    : $"<link=\"Hover_{CurrentMail.HoverPreviewUrl}\">{fileName}</link>";
             }
+
             attachmentButton.interactable = buttonsEnabled;
         }
     }

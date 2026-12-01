@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class TextLinkHandler : MonoBehaviour, IPointerClickHandler
 {
@@ -22,14 +23,14 @@ public class TextLinkHandler : MonoBehaviour, IPointerClickHandler
     private const string LOTTERY_SCAM_LINK_ID = "GetScamed&LooseMoney.scam";
 
     // Day 2
-
     private const string LAW_FIRM_ORDER_LINK_ID = "LawFirmOrder";
     private const string FAKE_BOSS_BONUS_LINK_ID = "FakeBossBonus";
     private const string CUSTOMS_FEE_SCAM_LINK_ID = "CustomsFeeScam";
     private const string BRUCE_RECEIPT_LINK_ID = "BruceReceipt";
     private const string BIFROST_BUDGET_LINK_ID = "BifrostBudget";
+
     // Day 3
-    private const string COURTNIE_GIFT_BASKET_LINK_ID = "CourtnieGiftBasket"; 
+    private const string COURTNIE_GIFT_BASKET_LINK_ID = "CourtnieGiftBasket";
     private const string SKATTEETATEN_VAT_LINK_ID = "SkatteetatenVAT";
     private const string ROGER_PENSION_EPK_LINK_ID = "RogerPensionEPK";
     private const string NORDIC_BAKERY_ORDER_LINK_ID = "NordicBakeryOrder";
@@ -46,7 +47,11 @@ public class TextLinkHandler : MonoBehaviour, IPointerClickHandler
         Camera eventCamera = eventData.pressEventCamera ?? mainCamera;
         int linkIndex = TMP_TextUtilities.FindIntersectingLink(this.text, eventData.position, eventCamera);
 
-        if (linkIndex == -1) return;
+        if (linkIndex == -1)
+        {
+            this.ForwardClickToParentButton();
+            return;
+        }
 
         OnLinkPressed(linkIndex);
     }
@@ -56,9 +61,11 @@ public class TextLinkHandler : MonoBehaviour, IPointerClickHandler
         TMP_LinkInfo linkInfo = this.text.textInfo.linkInfo[linkIndex];
         string linkId = linkInfo.GetLinkID();
 
-        // Check if this is a hover-only link (like a Sender Address). If so, do nothing on click!
+        // Check if this is a hover-only link (like a Sender Address or Attachment Button).
+        // If it sits inside a Button (like an attachment), forward the click so it isn't swallowed.
         if (linkId.StartsWith(HOVER_PREFIX))
         {
+            this.ForwardClickToParentButton();
             return;
         }
 
@@ -73,12 +80,12 @@ public class TextLinkHandler : MonoBehaviour, IPointerClickHandler
             case RICK_ROLL_UNDERSTAND_LINK_ID:
                 Debug.Log("I understand");
                 break;
-            //Day01
+            // Day 1
             case LOTTERY_SCAM_LINK_ID:
                 Debug.Log("https://GetFreeMoney.scam");
                 break;
 
-                //Day02
+            // Day 2
             case LAW_FIRM_ORDER_LINK_ID:
                 Debug.Log("https://intranet.mjolnir-office.no/ord510");
                 break;
@@ -114,6 +121,15 @@ public class TextLinkHandler : MonoBehaviour, IPointerClickHandler
             default:
                 Debug.LogWarning($"Unhandled link ID: {linkId}, link text: {linkInfo.GetLinkText()}");
                 break;
+        }
+    }
+
+    private void ForwardClickToParentButton()
+    {
+        Button parentButton = this.GetComponentInParent<Button>();
+        if (parentButton != null && parentButton.interactable)
+        {
+            parentButton.onClick.Invoke();
         }
     }
 
