@@ -645,6 +645,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: 9138764797462633642, guid: 6dfe0b71ead573f4b80a49a4d39e5b5e, type: 3}
+      propertyPath: SituationData
+      value: 
+      objectReference: {fileID: 11400000, guid: 083b408269a316c49895a7d5c8e7dbf0, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2419,6 +2423,10 @@ PrefabInstance:
       propertyPath: npcCollider
       value: 
       objectReference: {fileID: 1253297488}
+    - target: {fileID: 1460738173447911485, guid: 5408f8ff432d3d9499beb9bfa31f8d19, type: 3}
+      propertyPath: SituationData
+      value: 
+      objectReference: {fileID: 11400000, guid: 17f37c67ec4ecd041bcf69aa523a784e, type: 2}
     - target: {fileID: 2132902007661434406, guid: 5408f8ff432d3d9499beb9bfa31f8d19, type: 3}
       propertyPath: workstationChair
       value: 
@@ -3276,7 +3284,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9195423575507504191, guid: 0fb1add1d955b2144bf5f3502fc1cbeb, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6218,6 +6226,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 469488892516186925, guid: 90c70f970b7bef1458a4dfe4086ae4f0, type: 3}
+      propertyPath: SituationData
+      value: 
+      objectReference: {fileID: 11400000, guid: 97361871d15d5e6478a87a8fca858b6d, type: 2}
     - target: {fileID: 522650345739131665, guid: 90c70f970b7bef1458a4dfe4086ae4f0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.5220001
@@ -8498,6 +8510,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2083431607}
     m_Modifications:
+    - target: {fileID: 1675641718346956399, guid: a99b1c4df2b6e8246bf58e38ceec9869, type: 3}
+      propertyPath: SituationData
+      value: 
+      objectReference: {fileID: 11400000, guid: 6dd56476ef5f4d447be552ec7afae1eb, type: 2}
     - target: {fileID: 4957736717504700988, guid: a99b1c4df2b6e8246bf58e38ceec9869, type: 3}
       propertyPath: m_Name
       value: Npc_Prefab_Harper
@@ -10989,6 +11005,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 767814351370504783, guid: d90576f871f814145ad500c9867bc299, type: 3}
+      propertyPath: SituationData
+      value: 
+      objectReference: {fileID: 11400000, guid: e51776266973740418f8a10309adb1a4, type: 2}
     - target: {fileID: 4571963175347096666, guid: d90576f871f814145ad500c9867bc299, type: 3}
       propertyPath: defaultTransform
       value: 
@@ -12289,7 +12309,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 636a31da461586b48aa26930944e962d, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
