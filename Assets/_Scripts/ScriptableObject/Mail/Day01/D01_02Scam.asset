@@ -10,51 +10,48 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 512e690ce28917a41ac9e284534f322b, type: 3}
-  m_Name: D1_Mail1
+  m_Name: D01_02Scam
   m_EditorClassIdentifier: Assembly-CSharp::MailData
-  situationName: Day 1 email
+  situationName: Day 1 Scam
   parentSituation: {fileID: 0}
-  requiredSituations: []
+  requiredSituations:
+  - {fileID: 11400000, guid: 09b1de85cf66397489e33f3ab36d7b21, type: 2}
   requiredConditions: []
   resultingSuccessConditions:
-  - Condition: 29
+  - Condition: 6
     ExpectedState: 1
   - Condition: 13
     ExpectedState: 1
   resultingFailedConditions:
-  - Condition: 29
+  - Condition: 11
     ExpectedState: 1
-  - Condition: 12
+  - Condition: 6
     ExpectedState: 1
-  initialState: 1
+  initialState: 0
   taskType: 1
-  displayName: Harper Intern
-  emailAddress: Harper.Intern@mjolnir-office.no
-  emailHeader: Last weeks recap
+  displayName: 'L3git Buis5nis5 man '
+  emailAddress: ScammingScammer2@Scamail.scam
+  emailHeader: N0ws your Chanc3!!!
   emailBody:
-  - 'Hei
+  - 'YOUR OUR LOCKY CUSTOMER!!!
 
 
-    Heres the recap of last week:
+    YOU get to partisipatd0e in hour GIVE MUNAY TO PEOPLE program. Just Click the link below and you will resive
+
+    $ 1 000 0000 $
 
 
-    We have gotten in cantact with the following clients regarding sales and partnerships:
-
-
-    VALHALL, POSTEN, BIFROST
-
-
-    The directory will be updated once you have accepted this email. '
+    <u><color=#0645AD><link="GetScamed&LooseMoney.scam">https://GetFreeMoney.scam</link></color></u>'
   difficulty: 1
-  mailType: 1
-  attachmentFiles:
-  - Directory update
-  actionButtonLabel: Accept
-  hoverPreviewUrl: Update Directory
-  isScam: 0
-  correctRedFlags: 
-  feedbackReplyText: (Directory updated)
-  annotatedEmailBody: []
+  mailType: 4
+  attachmentFiles: []
+  actionButtonLabel: Click link?
+  hoverPreviewUrl: GetScamed&LooseMoney.scam
+  isScam: 1
+  correctRedFlags: 0000000001000000i
+  feedbackReplyText: (Your smarter then that)
+  annotatedEmailBody:
+  - 
   annotatedEmailAddress: 
   ruinedCoworkerPrefab: {fileID: 0}
   scoldingDialogue: {fileID: 0}
