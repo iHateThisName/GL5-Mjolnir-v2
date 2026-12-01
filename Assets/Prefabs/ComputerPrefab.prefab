@@ -7894,7 +7894,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 1
+  m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
@@ -17869,6 +17869,11 @@ MonoBehaviour:
   reportOverlay: {fileID: 7577103109620242586}
   submitReportButton: {fileID: 8383230463362229643}
   cancelReportButton: {fileID: 3043001405702946559}
+  correctFlagColor: {r: 0.3, g: 0.8, b: 0.4, a: 1}
+  missedFlagColor: {r: 1, g: 0.75, b: 0.2, a: 1}
+  wrongFlagColor: {r: 0.92, g: 0.3, b: 0.3, a: 1}
+  revealStaggerDelay: 0.14
+  feedbackHoldDuration: 2
   spoofedAddressButton: {fileID: 5884458533120465891}
   spoofedAddressCheckMark: {fileID: 9018550464161446360}
   suspiciousLinkButton: {fileID: 1532769448429240484}

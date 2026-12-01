@@ -37,7 +37,7 @@ MonoBehaviour:
   difficulty: 0
   mailType: 0
   attachmentFiles:
-  - Budget_Q4_2026.pdf
+  - Budget.pdf
   actionButtonLabel: VIEW BUDGET
   hoverPreviewUrl: Budget_Q4_2026.pdf.exe
   isScam: 1
@@ -46,7 +46,7 @@ MonoBehaviour:
   annotatedEmailBody:
   - 'Please review our updated school budget before confirming the paper order. The document is available below.
 
-    
+
 
     <mark=#ff000066>Attachment: Budget_Q4_2026.pdf.exe (Executable disguised as a PDF)</mark>'
   annotatedEmailAddress: admin@bifrost-vgs.no

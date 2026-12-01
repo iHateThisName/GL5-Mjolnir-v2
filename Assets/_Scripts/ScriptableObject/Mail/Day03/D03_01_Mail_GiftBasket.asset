@@ -42,7 +42,7 @@ MonoBehaviour:
   difficulty: 0
   mailType: 1
   attachmentFiles:
-  - GiftBasket_Budget_Q4.pdf
+  - GiftBasket.pdf
   actionButtonLabel: APPROVE ORDER
   hoverPreviewUrl: GiftBasket_Budget_Q4.pdf
   isScam: 0
