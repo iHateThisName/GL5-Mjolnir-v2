@@ -82,6 +82,8 @@ public class SummaryUI : MonoBehaviour {
         int CorrectlyScamReportedOptions = 0;
         int MissedScamReportedOptions = 0;
         int InCorrectSeletionOptions = 0;
+        int TotalNonMainTask = 0;
+        int acceptedNoneMainTask = 0;
 
         foreach (SituationData situationData in allSituations) {
 
@@ -91,7 +93,13 @@ public class SummaryUI : MonoBehaviour {
                 if (mailData.TaskType == TaskData.TaskTypeEnum.None) continue;
                 totalEmails++;
                 if (situationData.IsCompleted) completedEmails++;
-                // Mail
+
+                // Non Main
+                if (mailData.TaskType != TaskData.TaskTypeEnum.Main) {
+                    TotalNonMainTask++;
+                    if (mailData.IsCompleted) acceptedNoneMainTask++;
+                    continue;
+                }
 
                 SituationManager.Instance.TryGetMailResolution(mailData, out MailResolution resolution);
                 if (resolution == null) continue;
@@ -126,11 +134,18 @@ public class SummaryUI : MonoBehaviour {
         }
         int totalScamEmail = ReportedScams + AcceptedScams;
 
-        GradeEnum gradeEnum = CalculateGrade(totalEmails: totalEmails, totalScamEmail: totalScamEmail, completedEmails: completedEmails, correctlyScamReportedPointsOptions: (totalScamEmail * 5) - MissedScamReportedOptions - InCorrectSeletionOptions - (AcceptedScams * 5));
+        GradeEnum gradeEnum = CalculateGrade(totalEmails: totalEmails,
+                                             totalScamEmail: totalScamEmail,
+                                             completedEmails: completedEmails,
+                                             correctlyScamReportedPointsOptions: (totalScamEmail * 5) - MissedScamReportedOptions - InCorrectSeletionOptions - (AcceptedScams * 5),
+                                             totalNoneMainTasks: TotalNonMainTask,
+                                             acceptedNoneMainTask: acceptedNoneMainTask);
+
         List<(string identifier, string score)> content = new List<(string identifier, string score)> {
             (identifier: "Emails Handled", score: $"{completedEmails}/{totalEmails}"),
+            (identifier: "Optional Tasks", score: $"{acceptedNoneMainTask}/{TotalNonMainTask}"),
             (identifier: "Scams Reported", score: $"{ReportedScams}/{totalScamEmail}"),
-            (identifier: "Legitimate Emails Accepted", score: $"{AcceptedLegitimate}/{totalEmails - totalScamEmail}"),
+            (identifier: "Legitimate Emails Accepted", score: $"{AcceptedLegitimate}/{totalEmails - totalScamEmail - TotalNonMainTask}"),
             (identifier: "Correctly Reported Scams Option", score: $"{(totalScamEmail * 5) - MissedScamReportedOptions - InCorrectSeletionOptions - (AcceptedScams * 5)}/{totalScamEmail * 5}"),
             //(identifier: "Missed Reported Scams Option", score: $"{MissedScamReportedOptions + (AcceptedScams * 5)}"),
             (identifier: "Grade", score: $"{gradeEnum}")
@@ -145,15 +160,16 @@ public class SummaryUI : MonoBehaviour {
 
     }
 
-    public GradeEnum CalculateGrade(int totalEmails, int totalScamEmail, int completedEmails, int correctlyScamReportedPointsOptions) {
+    public GradeEnum CalculateGrade(int totalEmails, int totalScamEmail, int completedEmails, int correctlyScamReportedPointsOptions, int totalNoneMainTasks, int acceptedNoneMainTask) {
         float completionRate = (float)completedEmails / totalEmails;
         float scamReportOptionRate = (float)correctlyScamReportedPointsOptions / (totalScamEmail * 5);
+        float optionalRate = (float)totalNoneMainTasks / totalNoneMainTasks;
 
         if (completionRate < 0.5f || scamReportOptionRate < 0.5f) {
             return GradeEnum.C;
         } else if (completionRate < 0.7f || scamReportOptionRate < 0.7f) {
             return GradeEnum.B;
-        } else if (completionRate < 0.9f || scamReportOptionRate < 0.9f) {
+        } else if (completionRate < 0.9f || scamReportOptionRate < 0.9f || optionalRate < 0.9) {
             return GradeEnum.A;
         } else {
             return GradeEnum.S;
