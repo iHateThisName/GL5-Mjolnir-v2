@@ -34,7 +34,7 @@ MonoBehaviour:
 
     Please open and approve the budget sheet attached below immediately so I can process the order. Do not ignore this or I will have to tell our Boss!
 
-    
+
 
     Thx,
 
@@ -44,7 +44,7 @@ MonoBehaviour:
   attachmentFiles:
   - GiftBasket_Budget_Q4.pdf
   actionButtonLabel: APPROVE ORDER
-  hoverPreviewUrl: https://intranet.mjolnir-office.no/ord510
+  hoverPreviewUrl: GiftBasket_Budget_Q4.pdf
   isScam: 0
   correctRedFlags: 
   feedbackReplyText: 
