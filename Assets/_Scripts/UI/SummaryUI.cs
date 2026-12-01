@@ -126,13 +126,13 @@ public class SummaryUI : MonoBehaviour {
         }
         int totalScamEmail = ReportedScams + AcceptedScams;
 
-        GradeEnum gradeEnum = CalculateGrade(totalEmails: totalEmails, totalScamEmail: totalScamEmail, completedEmails: completedEmails, correctlyScamReportedPointsOptions: (totalScamEmail * 5) - MissedScamReportedOptions - InCorrectSeletionOptions);
+        GradeEnum gradeEnum = CalculateGrade(totalEmails: totalEmails, totalScamEmail: totalScamEmail, completedEmails: completedEmails, correctlyScamReportedPointsOptions: (totalScamEmail * 5) - MissedScamReportedOptions - InCorrectSeletionOptions - (AcceptedScams * 5));
         List<(string identifier, string score)> content = new List<(string identifier, string score)> {
             (identifier: "Emails Handled", score: $"{completedEmails}/{totalEmails}"),
             (identifier: "Scams Reported", score: $"{ReportedScams}/{totalScamEmail}"),
             (identifier: "Legitimate Emails Accepted", score: $"{AcceptedLegitimate}/{totalEmails - totalScamEmail}"),
-            (identifier: "Correctly Reported Scams Option", score: $"{(totalScamEmail * 5) - MissedScamReportedOptions - InCorrectSeletionOptions}/{totalScamEmail * 5}"),
-            (identifier: "Missed Reported Scams Option", score: $"{MissedScamReportedOptions}"),
+            (identifier: "Correctly Reported Scams Option", score: $"{(totalScamEmail * 5) - MissedScamReportedOptions - InCorrectSeletionOptions - (AcceptedScams * 5)}/{totalScamEmail * 5}"),
+            //(identifier: "Missed Reported Scams Option", score: $"{MissedScamReportedOptions + (AcceptedScams * 5)}"),
             (identifier: "Grade", score: $"{gradeEnum}")
         };
 
