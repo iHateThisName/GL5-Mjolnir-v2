@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 812a06c0293c5a3488cae37e5ce047d0, type: 3}
-  m_Name: D2_CourtnieDialogue 2
+  m_Name: D3_RogerDialogue 4
   m_EditorClassIdentifier: Assembly-CSharp::DialogueAsset
   situationName: 
   parentSituation: {fileID: 0}
@@ -19,8 +19,8 @@ MonoBehaviour:
   resultingSuccessConditions: []
   resultingFailedConditions: []
   initialState: 0
-  Portrait: {fileID: 21300000, guid: f53b34c10b84d8a44bf0b56c41242200, type: 3}
-  Name: Courtnie
+  Portrait: {fileID: 21300000, guid: e6e45103127c85b4a9ccc6151eac5744, type: 3}
+  Name: Roger
   Lines:
-  - I am gonna need you to do something for me later
-  - Don't you dear decline this WURK opportunity
+  - If I work full time for the next 23 years...
+  - I can finally afford to take a week of
