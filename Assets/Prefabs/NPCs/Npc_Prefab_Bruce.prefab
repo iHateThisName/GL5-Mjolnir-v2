@@ -260,7 +260,7 @@ MonoBehaviour:
   workstationChair: {fileID: 0}
   defaultTransform: {fileID: 0}
   defaultAnimation: 3
-  defaultDialogue: {fileID: 11400000, guid: 642fc6112cc1e0b439215310c57310fb, type: 2}
+  defaultDialogue: {fileID: 0}
   disableInteractionInDefaultState: 0
   stages: []
 --- !u!1 &6551910572757716009

@@ -1463,6 +1463,10 @@ PrefabInstance:
       propertyPath: stages.Array.data[1].targetTransform
       value: 
       objectReference: {fileID: 997033410}
+    - target: {fileID: 9138764797462633642, guid: 6dfe0b71ead573f4b80a49a4d39e5b5e, type: 3}
+      propertyPath: SituationData
+      value: 
+      objectReference: {fileID: 11400000, guid: 400885ed6d22118499f88b4f63e3f6b1, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5550,6 +5554,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2083431607}
     m_Modifications:
+    - target: {fileID: 1460738173447911485, guid: 5408f8ff432d3d9499beb9bfa31f8d19, type: 3}
+      propertyPath: SituationData
+      value: 
+      objectReference: {fileID: 11400000, guid: afd7cb7cb2f23a64386d419de3c06799, type: 2}
+    - target: {fileID: 2132902007661434406, guid: 5408f8ff432d3d9499beb9bfa31f8d19, type: 3}
+      propertyPath: defaultDialogue
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2132902007661434406, guid: 5408f8ff432d3d9499beb9bfa31f8d19, type: 3}
       propertyPath: defaultTransform
       value: 
@@ -9342,6 +9354,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2083431607}
     m_Modifications:
+    - target: {fileID: 469488892516186925, guid: 90c70f970b7bef1458a4dfe4086ae4f0, type: 3}
+      propertyPath: SituationData
+      value: 
+      objectReference: {fileID: 11400000, guid: dbbacce52c31eca4ea1274d22f829479, type: 2}
     - target: {fileID: 522650345739131665, guid: 90c70f970b7bef1458a4dfe4086ae4f0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.5220001
@@ -11299,6 +11315,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2083431607}
     m_Modifications:
+    - target: {fileID: 1675641718346956399, guid: a99b1c4df2b6e8246bf58e38ceec9869, type: 3}
+      propertyPath: SituationData
+      value: 
+      objectReference: {fileID: 11400000, guid: bfc31d089e9680145942ae81afc88ceb, type: 2}
     - target: {fileID: 2221376676824636143, guid: a99b1c4df2b6e8246bf58e38ceec9869, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -15267,6 +15287,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 767814351370504783, guid: d90576f871f814145ad500c9867bc299, type: 3}
+      propertyPath: SituationData
+      value: 
+      objectReference: {fileID: 11400000, guid: 2e94d7a54bb9e77458ae07feec426253, type: 2}
     - target: {fileID: 4571963175347096666, guid: d90576f871f814145ad500c9867bc299, type: 3}
       propertyPath: defaultTransform
       value: 
