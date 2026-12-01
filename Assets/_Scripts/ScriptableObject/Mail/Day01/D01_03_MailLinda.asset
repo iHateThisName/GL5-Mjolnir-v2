@@ -30,9 +30,10 @@ MonoBehaviour:
     I would like to do it myself, but my hip is acting up from walking to greet you at the elevator earlyer.'
   difficulty: 0
   mailType: 2
-  attachmentFiles: []
-  actionButtonLabel: ACTION
-  hoverPreviewUrl: 
+  attachmentFiles:
+  - Reply
+  actionButtonLabel: 
+  hoverPreviewUrl: Confirm
   isScam: 0
   correctRedFlags: 
   feedbackReplyText: 
