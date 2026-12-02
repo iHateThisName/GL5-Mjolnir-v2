@@ -128,6 +128,21 @@ public class SummaryUI : MonoBehaviour {
                         break;
 
                 }
+
+            } else if (situationData is CallData) {
+                // Missing logic
+
+            } else if (situationData is DialogueAsset) {
+                // Missing logic
+
+            } else if (situationData is TaskData) {
+                TaskData taskData = situationData as TaskData;
+
+                if (taskData.TaskType != TaskData.TaskTypeEnum.Main) {
+                    TotalNonMainTask++;
+                    if (taskData.IsCompleted) acceptedNoneMainTask++;
+                    continue;
+                }
             }
 
         }

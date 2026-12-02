@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: TaskData
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   situationName: MissingHamster
-  parentSituation: {fileID: 0}
+  parentSituation: {fileID: 11400000, guid: 0f3a446ec3d32864cb8af69ca61e0255, type: 2}
   requiredSituations:
   - {fileID: 11400000, guid: 0f3a446ec3d32864cb8af69ca61e0255, type: 2}
   requiredConditions:
   - Condition: 30
-    ExpectedState: 0
+    ExpectedState: 1
   resultingSuccessConditions: []
   resultingFailedConditions: []
   initialState: 0

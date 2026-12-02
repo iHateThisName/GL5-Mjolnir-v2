@@ -11283,8 +11283,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69897ecf5d7e4924aa544cac7abcc334, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  PositiveFeedbackSprite: {fileID: 21300000, guid: fa4efd293c32d5b40ab7582eab3935b1, type: 3}
-  NegativeFeedbackSprite: {fileID: 21300000, guid: 8a8fb27d7c0c33841ac248387df30b4d, type: 3}
+  positiveFeedbackSprite: {fileID: 21300000, guid: fa4efd293c32d5b40ab7582eab3935b1, type: 3}
+  negativeFeedbackSprite: {fileID: 21300000, guid: 8a8fb27d7c0c33841ac248387df30b4d, type: 3}
   feedbackImage: {fileID: 8203402303730537606}
   feedbackContainer: {fileID: 2906975567198185766}
 --- !u!1 &8125336806644802438

@@ -48,9 +48,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6417415909729129702, guid: 8175ba3e61b5b3244be576cd5c045a54, type: 3}
+      propertyPath: sfxClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 6f64372419779c54499fec25552888ca, type: 3}
     - target: {fileID: 6871819616506349348, guid: 8175ba3e61b5b3244be576cd5c045a54, type: 3}
       propertyPath: m_Name
-      value: SFXControllerPrefab
+      value: EmailNotifaction, SFXControllerPrefab Variant
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

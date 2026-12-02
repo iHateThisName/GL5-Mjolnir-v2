@@ -67,8 +67,7 @@ public class SituationManager : Singleton<SituationManager>
 
     private void SubscribeConditions()
     {
-        if (conditionTracker != null) return;
-        conditionTracker = ConditionTracker.Instance;
+        this.conditionTracker = ConditionTracker.Instance;
         if (conditionTracker != null)
             conditionTracker.OnConditionStateChanged += OnCoditionChanged;
         else
@@ -80,6 +79,7 @@ public class SituationManager : Singleton<SituationManager>
         if (situation == null || states.ContainsKey(situation)) return;
         // Insert first so circular references cannot recurse forever during registration.
         states.Add(situation, situation.InitialState);
+        if (string.IsNullOrEmpty(situation.SituationName)) situation.SetSituationName(situation.name.ToString());
         foreach (SituationData prerequisite in situation.RequiredSituations)
             RegisterSituation(prerequisite);
         if (situation.ParentTask != null) RegisterSituation(situation.ParentTask);
@@ -160,6 +160,10 @@ public class SituationManager : Singleton<SituationManager>
         OnSituationStateChange?.Invoke(situation);
         CheckAllSituationState();
         return true;
+    }
+
+    public void CompletedSituation(SituationData situation) {
+        TryFinishSituation(SituationStateEnum.Success, situation);
     }
 
     private void ApplyResultConditionsOnce(SituationData situation)

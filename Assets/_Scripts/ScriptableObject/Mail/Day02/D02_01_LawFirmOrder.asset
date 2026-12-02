@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 512e690ce28917a41ac9e284534f322b, type: 3}
   m_Name: D02_01_LawFirmOrder
   m_EditorClassIdentifier: Assembly-CSharp::MailData
-  situationName: 
+  situationName: Law Firm Order
   parentSituation: {fileID: 0}
   requiredSituations: []
   requiredConditions: []

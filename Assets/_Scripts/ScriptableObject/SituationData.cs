@@ -57,4 +57,10 @@ public abstract class SituationData : ScriptableObject
             if (!condition.IsMet()) return false;
         return true;
     }
+
+    public void SetSituationName(string newName) {
+        if (string.IsNullOrEmpty(this.situationName)) {
+            this.situationName = newName;
+        }
+    }
 }

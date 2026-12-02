@@ -22,7 +22,7 @@ MonoBehaviour:
   resultingFailedConditions:
   - Condition: 30
     ExpectedState: 1
-  initialState: 0
+  initialState: 1
   taskType: 0
   displayName: Roger
   emailAddress: Roger@Mjolnir_office.no

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 512e690ce28917a41ac9e284534f322b, type: 3}
   m_Name: D02_03_BruceFakePosten
   m_EditorClassIdentifier: Assembly-CSharp::MailData
-  situationName: 
+  situationName: Bruce Fake Posten
   parentSituation: {fileID: 0}
   requiredSituations:
   - {fileID: 11400000, guid: 2e967578a07142d498d8c8e70f7a39ba, type: 2}
