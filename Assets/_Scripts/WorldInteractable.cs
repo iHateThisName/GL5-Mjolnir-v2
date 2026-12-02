@@ -16,7 +16,6 @@ public class WorldInteractable : MonoBehaviour, IInteractable {
         OnInteract?.Invoke();
         StartCoroutine(Cooldown());
 
-        Debug.Log($"{interactor.name} interacted with {gameObject.name}");
     }
 
 

@@ -71,7 +71,7 @@ public class MailActionHoverPreview :
     public void OnPointerExit(PointerEventData eventData)
     {
         if (logPointerEvents)
-            Debug.Log("Pointer left Action button.", this);
+            //Debug.Log("Pointer left Action button.", this);
 
         hovered = false;
         HidePreview();

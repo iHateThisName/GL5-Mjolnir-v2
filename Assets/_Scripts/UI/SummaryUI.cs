@@ -82,7 +82,10 @@ public class SummaryUI : MonoBehaviour {
         int MissedScamReportedOptions = 0;
         int InCorrectSeletionOptions = 0;
         int TotalNonMainTask = 0;
+        int totalNonMailMainTask = 0;
         int acceptedNoneMainTask = 0;
+        int totalCallData = 0;
+        int totalDialogueData = 0;
 
         foreach (SituationData situationData in allSituations) {
 
@@ -91,14 +94,14 @@ public class SummaryUI : MonoBehaviour {
                 MailData mailData = situationData as MailData;
                 if (mailData.TaskType == TaskData.TaskTypeEnum.None) continue;
                 totalEmails++;
-                if (situationData.IsCompleted) completedEmails++;
-
                 // Non Main
                 if (mailData.TaskType != TaskData.TaskTypeEnum.Main) {
+                    totalNonMailMainTask++;
                     TotalNonMainTask++;
                     if (mailData.IsCompleted) acceptedNoneMainTask++;
                     continue;
                 }
+                if (situationData.IsCompleted) completedEmails++;
 
                 SituationManager.Instance.TryGetMailResolution(mailData, out MailResolution resolution);
                 if (resolution == null) continue;
@@ -131,9 +134,10 @@ public class SummaryUI : MonoBehaviour {
 
             } else if (situationData is CallData) {
                 // Missing logic
-
+                totalCallData++;
             } else if (situationData is DialogueAsset) {
                 // Missing logic
+                totalDialogueData++;
 
             } else if (situationData is TaskData) {
                 TaskData taskData = situationData as TaskData;
@@ -159,7 +163,7 @@ public class SummaryUI : MonoBehaviour {
             (identifier: "Emails Handled", score: $"{completedEmails}/{totalEmails}"),
             (identifier: "Optional Tasks", score: $"{acceptedNoneMainTask}/{TotalNonMainTask}"),
             (identifier: "Scams Reported", score: $"{ReportedScams}/{totalScamEmail}"),
-            (identifier: "Legitimate Emails Accepted", score: $"{AcceptedLegitimate}/{totalEmails - totalScamEmail - TotalNonMainTask}"),
+            (identifier: "Legitimate Emails Accepted", score: $"{AcceptedLegitimate}/{AcceptedLegitimate + ReportedLegitimate}"),
             (identifier: "Correctly Reported Scams Option", score: $"{(totalScamEmail * 5) - MissedScamReportedOptions - InCorrectSeletionOptions - (AcceptedScams * 5)}/{totalScamEmail * 5}"),
             //(identifier: "Missed Reported Scams Option", score: $"{MissedScamReportedOptions + (AcceptedScams * 5)}"),
             (identifier: "Grade", score: $"{gradeEnum}")
@@ -177,7 +181,7 @@ public class SummaryUI : MonoBehaviour {
     public GradeEnum CalculateGrade(int totalEmails, int totalScamEmail, int completedEmails, int correctlyScamReportedPointsOptions, int totalNoneMainTasks, int acceptedNoneMainTask) {
         float completionRate = (float)completedEmails / totalEmails;
         float scamReportOptionRate = (float)correctlyScamReportedPointsOptions / (totalScamEmail * 5);
-        float optionalRate = (float)totalNoneMainTasks / totalNoneMainTasks;
+        float optionalRate = (float)acceptedNoneMainTask / totalNoneMainTasks;
 
         if (completionRate >= 0.9f && scamReportOptionRate >= 0.9f && optionalRate >= 0.9f) {
             return GradeEnum.S;

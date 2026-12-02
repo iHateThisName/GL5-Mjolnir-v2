@@ -40,8 +40,6 @@ public class CrosshairController : MonoBehaviour {
                 this.crooshairPromtText.text = hoverText;
 
                 int numberOfCharacters = hoverText.Length;
-                Debug.Log($"Number of characters in the prompt text: {numberOfCharacters}");
-
                 RectTransform rectTransform = crosshairTextCanvasGroup.GetComponent<RectTransform>();
                 rectTransform.sizeDelta = new Vector2(85 + (numberOfCharacters > 10 ? (numberOfCharacters * 9) : 0), rectTransform.sizeDelta.y); // Adjust the width based on character count
             }
