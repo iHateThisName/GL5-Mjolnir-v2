@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -165,14 +164,17 @@ public class SummaryUI : MonoBehaviour {
         float scamReportOptionRate = (float)correctlyScamReportedPointsOptions / (totalScamEmail * 5);
         float optionalRate = (float)totalNoneMainTasks / totalNoneMainTasks;
 
-        if (completionRate < 0.5f || scamReportOptionRate < 0.5f) {
-            return GradeEnum.C;
-        } else if (completionRate < 0.7f || scamReportOptionRate < 0.7f) {
-            return GradeEnum.B;
-        } else if (completionRate < 0.9f || scamReportOptionRate < 0.9f || optionalRate < 0.9) {
-            return GradeEnum.A;
-        } else {
+        if (completionRate >= 0.9f && scamReportOptionRate >= 0.9f && optionalRate >= 0.9f) {
             return GradeEnum.S;
+
+        } else if (completionRate >= 0.9f && scamReportOptionRate >= 0.9f) {
+            return GradeEnum.A;
+
+        } else if (completionRate >= 0.7f && scamReportOptionRate >= 0.7f) {
+            return GradeEnum.B;
+
+        } else {
+            return GradeEnum.C;
         }
     }
     private void PopulateSummaryContent(List<(string identifier, string score)> contents) {
