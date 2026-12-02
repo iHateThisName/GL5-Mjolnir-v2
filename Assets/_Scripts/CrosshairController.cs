@@ -14,7 +14,10 @@ public class CrosshairController : MonoBehaviour {
 
     [SerializeField] private TMP_Text crooshairPromtText;
     [SerializeField] private CanvasGroup crosshairTextCanvasGroup;
-    [SerializeField] private Image crosshairFillImage;
+    [SerializeField] private Image crosshairInteractImage;
+    [SerializeField] private Image crosshairInteractWorldImage;
+    [SerializeField] private Image crosshairIdleImage;
+    [SerializeField] private Image crosshairIdleWorldImage;
     [SerializeField] private RectTransform rootCrooshairTransform;
     private bool isHoverTextDisplayed = false;
     private bool isHoveringInteractable = false;
@@ -23,20 +26,35 @@ public class CrosshairController : MonoBehaviour {
     [SerializeField] private float fadeSpeed = 0.5f; // Adjust the speed of the fade-in and fade-out effects
 
     private void Start() {
-        this.crosshairFillImage.enabled = false;
+        this.crosshairInteractImage.enabled = false;
+        this.crosshairIdleImage.enabled = true;
         this.crosshairTextCanvasGroup.alpha = 0f;
     }
-    private void Update() {
+    private void FixedUpdate() {
         if (Cursor.lockState == CursorLockMode.Locked) {
             this.rootCrooshairTransform.position = new Vector3(Screen.width / 2f, Screen.height / 2f, 0f);
         } else {
             this.rootCrooshairTransform.position = Mouse.current.position.ReadValue();
         }
 
+        bool isWorldCrooshair = GameManager.Instance.CurrentPlayerState == EnumPlayerState.Walking;
+        Image interactImage = isWorldCrooshair ? this.crosshairInteractWorldImage : this.crosshairInteractImage;
+        Image idleImage = isWorldCrooshair ? this.crosshairIdleWorldImage : this.crosshairIdleImage;
+
+        if (isWorldCrooshair) {
+            this.crosshairInteractImage.enabled = false;
+            this.crosshairIdleImage.enabled = false;
+        } else {
+            this.crosshairInteractWorldImage.enabled = false;
+            this.crosshairIdleWorldImage.enabled = false;
+        }
+
         if (IsHoveringInteractable(out string hoverText)) {
+            idleImage.enabled = false;
             if (!this.isHoveringInteractable || (this.crooshairPromtText.text != hoverText)) {
                 this.isHoveringInteractable = true;
-                this.crosshairFillImage.enabled = true;
+                interactImage.enabled = true;
+                idleImage.enabled = false;
                 this.crooshairPromtText.text = hoverText;
 
                 int numberOfCharacters = hoverText.Length;
@@ -50,9 +68,14 @@ public class CrosshairController : MonoBehaviour {
                 this.crosshairTextCanvasGroup.alpha = 0f;
             }
         } else {
+            idleImage.enabled = true;
+            interactImage.enabled = false;
+
+
             if (this.isHoveringInteractable) {
                 this.isHoveringInteractable = false;
-                this.crosshairFillImage.enabled = false;
+                interactImage.enabled = true;
+                idleImage.enabled = false;
                 this.crooshairPromtText.text = string.Empty;
             }
 
@@ -135,7 +158,7 @@ public class CrosshairController : MonoBehaviour {
             if (button == null) {
                 button = result.gameObject.GetComponent<Button>();
             }
-            
+
             if (button != null) {
                 if (DialogueSystem.IsDialogueActive) {
                     // Do not allow a button interaction when the dialog is happening on the dialog button is allow to interact with
