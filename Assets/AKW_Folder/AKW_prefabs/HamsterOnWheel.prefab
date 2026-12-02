@@ -158,6 +158,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7960336014941633155}
+  - component: {fileID: 3823077849827870754}
+  - component: {fileID: 4202960417290565670}
+  - component: {fileID: 4555333877348704394}
   m_Layer: 0
   m_Name: HamsterOnWheel
   m_TagString: Untagged
@@ -180,8 +183,74 @@ Transform:
   m_Children:
   - {fileID: 6298631327744345426}
   - {fileID: 7049225340414105030}
+  - {fileID: 2056399825928002311}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &3823077849827870754
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5849226454983673420}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.4, y: 0.4, z: 0.3}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4202960417290565670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5849226454983673420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 065b6cd52beabb44e9e88a9469437f34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldInteractable
+  hoverText: Pet
+--- !u!114 &4555333877348704394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5849226454983673420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1f797dc5199ade41a32d34e2475aa5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldInteractableSignal
+  worldInteractable: {fileID: 4202960417290565670}
+  Interacted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8483194639459300641}
+        m_TargetAssemblyTypeName: SFXController, Assembly-CSharp
+        m_MethodName: PlaySFX
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  <ConditionState>k__BackingField:
+    Condition: 0
+    ExpectedState: 0
 --- !u!1 &5884177592304755161
 GameObject:
   m_ObjectHideFlags: 0
@@ -418,6 +487,79 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1001 &159848948400112741
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7960336014941633155}
+    m_Modifications:
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.07075
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.03803
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8205311255898464902, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_Name
+      value: HamsterPickUpSFXControllerPrefab Variant
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8847c767993ecde49beed52059e72586, type: 3}
+--- !u!4 &2056399825928002311 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+  m_PrefabInstance: {fileID: 159848948400112741}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8483194639459300641 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8614745422698901828, guid: 8847c767993ecde49beed52059e72586, type: 3}
+  m_PrefabInstance: {fileID: 159848948400112741}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef35771475a57d44eada26823c834241, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SFXController
 --- !u!1001 &4138137160423180222
 PrefabInstance:
   m_ObjectHideFlags: 0

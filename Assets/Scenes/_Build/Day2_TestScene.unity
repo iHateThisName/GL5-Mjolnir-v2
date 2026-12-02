@@ -2021,6 +2021,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 540032921}
+        m_TargetAssemblyTypeName: SFXController, Assembly-CSharp
+        m_MethodName: PlaySFX
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   <ConditionState>k__BackingField:
     Condition: 31
     ExpectedState: 1
@@ -2282,6 +2294,78 @@ Transform:
   - {fileID: 247886413}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &540032920
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1092206116}
+    m_Modifications:
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.004201643
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.14964002
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.28401837
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8205311255898464902, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_Name
+      value: HamsterPickUpSFXControllerPrefab Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 8205311255898464902, guid: 8847c767993ecde49beed52059e72586, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8847c767993ecde49beed52059e72586, type: 3}
+--- !u!114 &540032921 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8614745422698901828, guid: 8847c767993ecde49beed52059e72586, type: 3}
+  m_PrefabInstance: {fileID: 540032920}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef35771475a57d44eada26823c834241, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SFXController
 --- !u!1001 &557597979
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3291,7 +3375,7 @@ PrefabInstance:
       objectReference: {fileID: 1657429162}
     - target: {fileID: 1172210483195517689, guid: 0fb1add1d955b2144bf5f3502fc1cbeb, type: 3}
       propertyPath: m_VersionIndex
-      value: 567
+      value: 609
       objectReference: {fileID: 0}
     - target: {fileID: 1731682723142328809, guid: 0fb1add1d955b2144bf5f3502fc1cbeb, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -3419,7 +3503,7 @@ PrefabInstance:
       objectReference: {fileID: 2130268748}
     - target: {fileID: 7885652527208763916, guid: 0fb1add1d955b2144bf5f3502fc1cbeb, type: 3}
       propertyPath: m_VersionIndex
-      value: 567
+      value: 609
       objectReference: {fileID: 0}
     - target: {fileID: 8262957961950589665, guid: 0fb1add1d955b2144bf5f3502fc1cbeb, type: 3}
       propertyPath: m_Mesh
@@ -5857,6 +5941,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 065b6cd52beabb44e9e88a9469437f34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldInteractable
+--- !u!4 &1092206116 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8483019881739578976, guid: abf3f36a630cfef4d8fb2f6b48ba54a9, type: 3}
+  m_PrefabInstance: {fileID: 6729827462322053501}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &1097809432
 Mesh:
   m_ObjectHideFlags: 0
@@ -8295,6 +8384,11 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!4 &1365345906 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2215253673352028002, guid: 8847c767993ecde49beed52059e72586, type: 3}
+  m_PrefabInstance: {fileID: 540032920}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &1388454998
 Mesh:
   m_ObjectHideFlags: 0
@@ -12921,7 +13015,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8483019881739578976, guid: abf3f36a630cfef4d8fb2f6b48ba54a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1365345906}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: abf3f36a630cfef4d8fb2f6b48ba54a9, type: 3}
 --- !u!1001 &8236205246045455001
