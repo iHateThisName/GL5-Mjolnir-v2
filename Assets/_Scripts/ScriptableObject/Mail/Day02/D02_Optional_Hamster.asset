@@ -33,9 +33,10 @@ MonoBehaviour:
     Could you fix it?'
   difficulty: 0
   mailType: 0
-  attachmentFiles: []
-  actionButtonLabel: ACTION
-  hoverPreviewUrl: 
+  attachmentFiles:
+  - Accept
+  actionButtonLabel: Accept
+  hoverPreviewUrl: Accept side task
   isScam: 0
   correctRedFlags: 
   feedbackReplyText: 
