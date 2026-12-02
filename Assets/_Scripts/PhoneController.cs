@@ -30,7 +30,7 @@ public class PhoneController : MonoBehaviour {
 
     private void OnEnable() {
         PhoneInteractable.OnInteract += OnPhoneInteract;
-        this.PhoneBaseInteractable.OnInteract += EndPhoneCall;
+        this.PhoneBaseInteractable.OnInteract += OnPhoneInteract;
 
         //GreenButton.OnInteract += ApproveCall;
         //RedButton.OnInteract += EndPhoneCall;
@@ -42,7 +42,7 @@ public class PhoneController : MonoBehaviour {
 
     private void OnDisable() {
         PhoneInteractable.OnInteract -= OnPhoneInteract;
-        this.PhoneBaseInteractable.OnInteract -= EndPhoneCall;
+        this.PhoneBaseInteractable.OnInteract -= OnPhoneInteract;
 
         //GreenButton.OnInteract -= ApproveCall;
         //RedButton.OnInteract -= EndPhoneCall;
@@ -110,9 +110,8 @@ public class PhoneController : MonoBehaviour {
         }
     }
     public void EndPhoneCall() {
-        if (IsPhoneInHand && !DialogueSystem.IsDialogueActive) {
-            PlacePhoneDown();
-
+        if (!DialogueSystem.IsDialogueActive) {
+            if (IsPhoneInHand) PlacePhoneDown();
 
             if (ActivePhone == this) {
                 ActivePhone = null;
@@ -123,17 +122,12 @@ public class PhoneController : MonoBehaviour {
                 // Flag the call task as completed
                 SituationManager.Instance.SetSituationState(SituationManager.SituationStateEnum.Success, this.CurrentActiveCall);
 
-                // End the dialog
-                //this.dialogueSystem.EndDialogue();
-
                 if (this.CurrentActiveCall != null) {
                     this.CurrentActiveCall = null;
                     StartCoroutine(StartNextQueuedPhoneCall());
                 }
 
             }
-        } else if (!IsPhoneInHand) {
-            OnPhoneInteract();
         }
 
     }
@@ -141,10 +135,6 @@ public class PhoneController : MonoBehaviour {
     private void PlacePhoneDown() {
         this.IsPhoneInHand = false;
         SetHoverText();
-        //this.phoneModel.transform.SetParent(this.phoneDownPosition);
-        //this.phoneModel.transform.localPosition = Vector3.zero;
-        //this.phoneModel.transform.localRotation = Quaternion.identity;
-
         this.phoneModel.transform.SetPositionAndRotation(this.phoneDownPosition.position, this.phoneDownPosition.rotation);
     }
 
@@ -172,14 +162,13 @@ public class PhoneController : MonoBehaviour {
 
     public void OnPhoneCallAccepted() {
 
-        ActivePhone = this;
+        PhoneController.ActivePhone = this;
 
         this.isPhoneRinging = false;
         this.ringtoneSound.StopSFX();
         this.phoneRiningSequence.Pause();
 
         this.phoneModel.transform.localScale = Vector3.one;
-        this.phoneModel.transform.SetPositionAndRotation(this.phoneUpPosition.position, this.phoneUpPosition.rotation);
 
         // Play the phone conversation
 
