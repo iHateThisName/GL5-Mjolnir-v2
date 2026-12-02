@@ -16,9 +16,7 @@ MonoBehaviour:
   parentSituation: {fileID: 0}
   requiredSituations: []
   requiredConditions: []
-  resultingSuccessConditions:
-  - Condition: 0
-    ExpectedState: 0
+  resultingSuccessConditions: []
   resultingFailedConditions: []
   initialState: 1
   taskType: 1
