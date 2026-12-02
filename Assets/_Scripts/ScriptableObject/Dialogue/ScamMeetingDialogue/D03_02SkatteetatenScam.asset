@@ -23,4 +23,5 @@ MonoBehaviour:
   Portrait: {fileID: 0}
   Name: 
   Lines:
-  - You need to check the Directory!!!
+  - You need to check the Directory...
+  - For both the sender AND the link!!!

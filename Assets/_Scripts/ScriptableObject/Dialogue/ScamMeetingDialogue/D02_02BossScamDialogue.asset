@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 812a06c0293c5a3488cae37e5ce047d0, type: 3}
   m_Name: D02_02BossScamDialogue
   m_EditorClassIdentifier: Assembly-CSharp::DialogueAsset
-  situationName: 
+  situationName: D02_02BossScamDialogue
   parentSituation: {fileID: 0}
   requiredSituations:
-  - {fileID: 11400000, guid: 667689a4c74182e4a925a9925d7de0de, type: 2}
+  - {fileID: 11400000, guid: b202f04f7fd37f941a66d44458a2702b, type: 2}
   requiredConditions: []
   resultingSuccessConditions: []
   resultingFailedConditions: []
@@ -23,6 +23,5 @@ MonoBehaviour:
   Portrait: {fileID: 0}
   Name: 
   Lines:
-  - This address = bad
-  - Asking for credentials
-  - Bad link
+  - Did you really think I would give you a bonus out of thin air, HAHAHA!!!
+  - We are mjolnir, not mjOlnir!

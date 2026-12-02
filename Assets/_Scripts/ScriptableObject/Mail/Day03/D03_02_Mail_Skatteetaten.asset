@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 512e690ce28917a41ac9e284534f322b, type: 3}
   m_Name: D03_02_Mail_Skatteetaten
   m_EditorClassIdentifier: Assembly-CSharp::MailData
-  situationName: 
+  situationName: D03_02_Mail_Skatteetaten
   parentSituation: {fileID: 0}
   requiredSituations:
   - {fileID: 11400000, guid: 5ea037c9fd3b7ea41a00225f11f51665, type: 2}
@@ -40,7 +40,7 @@ MonoBehaviour:
   feedbackReplyText: 
   annotatedEmailBody:
   - "Dear Courtnie,\r\n\r\nDuring our automated review of the Q3 2026 VAT filings, a discrepancy of 42,500 NOK was identified for Mjolnir AS. \r\n\r\n<mark=#ff000066>To avoid daily penalty fees or a formal corporate audit</mark>, please log in to the enterprise portal using the secure link below to review the flagged invoices and amend the filing <mark=#ff000066>within 3 business days.</mark>\r\n\r\n<u><color=#0645AD><link=\"SkatteetatenVAT\"><mark=#ff000066>https://altinn.skatteetaten-innlogging.no/auth</mark></link></color></u>\r\n\r\nMed vennlig hilsen,\r\nSkatteetaten"
-  annotatedEmailAddress: 
+  annotatedEmailAddress: varsel@<color=#FF5050>skatteetaten-innlogging.no</color>
   ruinedCoworkerPrefab: {fileID: 0}
   scoldingDialogue: {fileID: 11400000, guid: fbe44e6303533a9468faf9fd9b605c12, type: 2}
   falseReportDialogue: {fileID: 0}
