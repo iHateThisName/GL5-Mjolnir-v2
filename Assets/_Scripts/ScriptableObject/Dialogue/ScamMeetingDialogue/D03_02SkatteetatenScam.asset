@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 812a06c0293c5a3488cae37e5ce047d0, type: 3}
   m_Name: D03_02SkatteetatenScam
   m_EditorClassIdentifier: Assembly-CSharp::DialogueAsset
-  situationName: 
+  situationName: D03_02SkatteetatenScam
   parentSituation: {fileID: 0}
   requiredSituations:
-  - {fileID: 11400000}
+  - {fileID: 11400000, guid: df1158350bd5572458e9935a33ebd2fc, type: 2}
   requiredConditions: []
   resultingSuccessConditions: []
   resultingFailedConditions: []

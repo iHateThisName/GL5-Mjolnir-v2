@@ -23,5 +23,5 @@ MonoBehaviour:
   Portrait: {fileID: 0}
   Name: 
   Lines:
-  - Everything in the email looks alright.
-  - But the link when you hover it is suspicious!!!
+  - Everything in the email looks alright at first glance
+  - But if you hover the attachment you can see that it is an EXE file, not an PDF!!

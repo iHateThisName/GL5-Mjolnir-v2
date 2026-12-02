@@ -1650,6 +1650,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6896249812199819492, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
+      propertyPath: m_text
+      value: "MJOLNIR PAPER & OFFICE SUPPLIES AS\r\nCompany email domain:\r\nmjolnir-office.no\r\n\r\nInternal portal:\r\nhttps://intranet.mjolnir-office.no\r\n\r\n\r\nSKATTEETATEN\r\nOfficial notifications:\r\nvarsel@skatteetaten.no\r\n\r\nTax & reporting portals:\r\nhttps://altinn.no\r\nhttps://skatteetaten.no\r\n\r\n\r\nNORSK PENSJON\r\nCustomer notifications:\r\nvarsel@norskpensjon.no\r\n\r\nPension portal:\r\nhttps://epk.norskpensjon.no\r\n\r\n\r\nNORDIC BAKERY\r\nCorporate orders:\r\norders@nordicbakery.no\r\n\r\nOrder & delivery portal:\r\nhttps://orders.nordicbakery.no\r\n\r\n\r\nBEFORE YOU ACT\r\n\r\n- Check the exact domain name, including extra words, hyphens, and endings (.no vs .co).\r\n- Look at the main domain right before the first \"/\", not just familiar names at the start of a URL.\r\n- Hover over every link before clicking\u2014even when the sender is a colleague or manager.\r\n- Urgent wording does not automatically mean an email is a scam, and calm wording does not prove it is safe.\r\n- HTTPS alone does not prove a website is trustworthy."
+      objectReference: {fileID: 0}
     - target: {fileID: 7013248068379297433, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -2242,6 +2246,10 @@ PrefabInstance:
     - target: {fileID: 6725334901309046867, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6896249812199819492, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
+      propertyPath: m_text
+      value: "MJOLNIR PAPER & OFFICE SUPPLIES AS\r\nCompany email domain:\r\nmjolnir-office.no\r\n\r\nInternal portal:\r\nhttps://intranet.mjolnir-office.no\r\n\r\n\r\nSKATTEETATEN\r\nOfficial notifications:\r\nvarsel@skatteetaten.no\r\n\r\nTax & reporting portals:\r\nhttps://altinn.no\r\nhttps://skatteetaten.no\r\n\r\n\r\nNORSK PENSJON\r\nCustomer notifications:\r\nvarsel@norskpensjon.no\r\n\r\nPension portal:\r\nhttps://epk.norskpensjon.no\r\n\r\n\r\nNORDIC BAKERY\r\nCorporate orders:\r\norders@nordicbakery.no\r\n\r\nOrder & delivery portal:\r\nhttps://orders.nordicbakery.no\r\n\r\n\r\nBEFORE YOU ACT\r\n\r\n- Check the exact domain name, including extra words, hyphens, and endings (.no vs .co).\r\n- Look at the main domain right before the first \"/\", not just familiar names at the start of a URL.\r\n- Hover over every link before clicking\u2014even when the sender is a colleague or manager.\r\n- Urgent wording does not automatically mean an email is a scam, and calm wording does not prove it is safe.\r\n- HTTPS alone does not prove a website is trustworthy."
       objectReference: {fileID: 0}
     - target: {fileID: 6913410402902635793, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
       propertyPath: m_AnchorMax.y
@@ -6127,6 +6135,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6896249812199819492, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
+      propertyPath: m_text
+      value: "MJOLNIR PAPER & OFFICE SUPPLIES AS\r\nCompany email domain:\r\nmjolnir-office.no\r\n\r\nInternal portal:\r\nhttps://intranet.mjolnir-office.no\r\n\r\n\r\nSKATTEETATEN\r\nOfficial notifications:\r\nvarsel@skatteetaten.no\r\n\r\nTax & reporting portals:\r\nhttps://altinn.no\r\nhttps://skatteetaten.no\r\n\r\n\r\nNORSK PENSJON\r\nCustomer notifications:\r\nvarsel@norskpensjon.no\r\n\r\nPension portal:\r\nhttps://epk.norskpensjon.no\r\n\r\n\r\nNORDIC BAKERY\r\nCorporate orders:\r\norders@nordicbakery.no\r\n\r\nOrder & delivery portal:\r\nhttps://orders.nordicbakery.no\r\n\r\n\r\nBEFORE YOU ACT\r\n\r\n- Check the exact domain name, including extra words, hyphens, and endings (.no vs .co).\r\n- Look at the main domain right before the first \"/\", not just familiar names at the start of a URL.\r\n- Hover over every link before clicking\u2014even when the sender is a colleague or manager.\r\n- Urgent wording does not automatically mean an email is a scam, and calm wording does not prove it is safe.\r\n- HTTPS alone does not prove a website is trustworthy."
+      objectReference: {fileID: 0}
     - target: {fileID: 7013248068379297433, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -7848,6 +7860,10 @@ PrefabInstance:
     - target: {fileID: 5952898705049924335, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6896249812199819492, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
+      propertyPath: m_text
+      value: "MJOLNIR PAPER & OFFICE SUPPLIES AS\r\nCompany email domain:\r\nmjolnir-office.no\r\n\r\nInternal portal:\r\nhttps://intranet.mjolnir-office.no\r\n\r\n\r\nSKATTEETATEN\r\nOfficial notifications:\r\nvarsel@skatteetaten.no\r\n\r\nTax & reporting portals:\r\nhttps://altinn.no\r\nhttps://skatteetaten.no\r\n\r\n\r\nNORSK PENSJON\r\nCustomer notifications:\r\nvarsel@norskpensjon.no\r\n\r\nPension portal:\r\nhttps://epk.norskpensjon.no\r\n\r\n\r\nNORDIC BAKERY\r\nCorporate orders:\r\norders@nordicbakery.no\r\n\r\nOrder & delivery portal:\r\nhttps://orders.nordicbakery.no\r\n\r\n\r\nBEFORE YOU ACT\r\n\r\n- Check the exact domain name, including extra words, hyphens, and endings (.no vs .co).\r\n- Look at the main domain right before the first \"/\", not just familiar names at the start of a URL.\r\n- Hover over every link before clicking\u2014even when the sender is a colleague or manager.\r\n- Urgent wording does not automatically mean an email is a scam, and calm wording does not prove it is safe.\r\n- HTTPS alone does not prove a website is trustworthy."
       objectReference: {fileID: 0}
     - target: {fileID: 7013248068379297433, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
       propertyPath: m_Mesh
@@ -10099,6 +10115,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1388741300}
+    - target: {fileID: 755481891726265011, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
+      propertyPath: m_Name
+      value: f
+      objectReference: {fileID: 0}
     - target: {fileID: 1076157310706414411, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
       propertyPath: m_Name
       value: WorkstationPrefab
@@ -12019,6 +12039,10 @@ PrefabInstance:
     - target: {fileID: 5952898705049924335, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6896249812199819492, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
+      propertyPath: m_text
+      value: "MJOLNIR PAPER & OFFICE SUPPLIES AS\r\nCompany email domain:\r\nmjolnir-office.no\r\n\r\nInternal portal:\r\nhttps://intranet.mjolnir-office.no\r\n\r\n\r\nSKATTEETATEN\r\nOfficial notifications:\r\nvarsel@skatteetaten.no\r\n\r\nTax & reporting portals:\r\nhttps://altinn.no\r\nhttps://skatteetaten.no\r\n\r\n\r\nNORSK PENSJON\r\nCustomer notifications:\r\nvarsel@norskpensjon.no\r\n\r\nPension portal:\r\nhttps://epk.norskpensjon.no\r\n\r\n\r\nNORDIC BAKERY\r\nCorporate orders:\r\norders@nordicbakery.no\r\n\r\nOrder & delivery portal:\r\nhttps://orders.nordicbakery.no\r\n\r\n\r\nBEFORE YOU ACT\r\n\r\n- Check the exact domain name, including extra words, hyphens, and endings (.no vs .co).\r\n- Look at the main domain right before the first \"/\", not just familiar names at the start of a URL.\r\n- Hover over every link before clicking\u2014even when the sender is a colleague or manager.\r\n- Urgent wording does not automatically mean an email is a scam, and calm wording does not prove it is safe.\r\n- HTTPS alone does not prove a website is trustworthy."
       objectReference: {fileID: 0}
     - target: {fileID: 7013248068379297433, guid: 191525c0fad57c443aac84f439ce6787, type: 3}
       propertyPath: m_Mesh
