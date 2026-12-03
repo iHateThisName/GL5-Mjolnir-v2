@@ -34,13 +34,13 @@ public class FeedbackUIController : MonoBehaviour {
         if (!data.IsCompleted) return;
         TaskData taskData = data as TaskData;
         if (taskData == null || taskData.TaskType == TaskData.TaskTypeEnum.None) return;
-        SituationManager.SituationStateEnum situationStateEnum = data.SituationStateEnum;
+        SituationStateEnum situationStateEnum = data.SituationStateEnum;
 
 
-        if (situationStateEnum == SituationManager.SituationStateEnum.Success) {
+        if (situationStateEnum == SituationStateEnum.Success) {
             ShowFlower(isPositiveFeedback: true);
 
-        } else if (situationStateEnum == SituationManager.SituationStateEnum.Failed) {
+        } else if (situationStateEnum == SituationStateEnum.Failed) {
             ShowFlower(isPositiveFeedback: false);
         }
     }

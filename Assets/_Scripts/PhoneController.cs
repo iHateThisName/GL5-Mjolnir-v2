@@ -72,7 +72,7 @@ public class PhoneController : MonoBehaviour {
             // Check if this specific phone contains the call data
             if (callDataList.Contains(callData)) {
                 // If the situation state is Active, trigger the phone call
-                if (data.SituationStateEnum == SituationManager.SituationStateEnum.Active) {
+                if (data.SituationStateEnum == SituationStateEnum.Active) {
                     if (this.CurrentActiveCall == null) {
                         this.CurrentActiveCall = callData;
                         OnPhoneCall(callData);
@@ -120,7 +120,7 @@ public class PhoneController : MonoBehaviour {
                 this.callSoundController.StopSFX();
 
                 // Flag the call task as completed
-                SituationManager.Instance.SetSituationState(SituationManager.SituationStateEnum.Success, this.CurrentActiveCall);
+                SituationManager.Instance.SetSituationState(SituationStateEnum.Success, this.CurrentActiveCall);
 
                 if (this.CurrentActiveCall != null) {
                     this.CurrentActiveCall = null;

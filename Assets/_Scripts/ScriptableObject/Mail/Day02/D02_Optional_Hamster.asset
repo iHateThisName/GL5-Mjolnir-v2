@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MailData
   situationName: PrinterStopedWorking
   parentSituation: {fileID: 11400000, guid: bf30b79f83fcc0a4dae958c8162e010a, type: 2}
-  requiredSituations: []
+  requiredSituations:
+  - {fileID: 11400000, guid: bf30b79f83fcc0a4dae958c8162e010a, type: 2}
   requiredConditions: []
   resultingSuccessConditions:
   - Condition: 30

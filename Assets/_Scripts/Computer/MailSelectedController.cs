@@ -50,7 +50,7 @@ public class MailSelectedController : MonoBehaviour
         outcomeSequence.CanBegin &&
         SituationManager.Instance != null &&
         SituationManager.Instance.IsReady &&
-        SituationManager.Instance.GetSituationState(CurrentMail) == SituationManager.SituationStateEnum.Active;
+        SituationManager.Instance.GetSituationState(CurrentMail) == SituationStateEnum.Active;
 
     private void Awake()
     {
@@ -96,7 +96,7 @@ public class MailSelectedController : MonoBehaviour
         if (IsBusy || mail == null || manager == null || !manager.IsReady)
             return;
 
-        if (manager.GetSituationState(mail) != SituationManager.SituationStateEnum.Active)
+        if (manager.GetSituationState(mail) != SituationStateEnum.Active)
         {
             return;
         }

@@ -162,7 +162,7 @@ public class DialogueSystem : MonoBehaviour {
 
         // Set the state to completed
         if (this.SituationData != null) {
-            SituationManager.Instance.SetSituationState(SituationManager.SituationStateEnum.Success, this.SituationData);
+            SituationManager.Instance.SetSituationState(SituationStateEnum.Success, this.SituationData);
         }
 
         if (this.AutoExitDialogueState) {

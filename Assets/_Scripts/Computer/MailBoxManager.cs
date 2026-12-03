@@ -161,7 +161,7 @@ public class MailBoxManager : MonoBehaviour
         {
             if (mail == null) continue;
 
-            if (this.manager.GetSituationState(mail) == SituationManager.SituationStateEnum.Active)
+            if (this.manager.GetSituationState(mail) == SituationStateEnum.Active)
             {
                 this.notifiedMails.Add(mail);
                 this.ShowNotificationPopup(mail, animate: false);
@@ -221,7 +221,7 @@ public class MailBoxManager : MonoBehaviour
 
         var state = this.manager.GetSituationState(mail);
 
-        if (state == SituationManager.SituationStateEnum.Active && this.notifiedMails.Add(mail))
+        if (state == SituationStateEnum.Active && this.notifiedMails.Add(mail))
         {
             this.ShowNotificationPopup(mail, animate: true);
             this.newMailSFXController?.PlaySFX();
@@ -230,9 +230,9 @@ public class MailBoxManager : MonoBehaviour
 
         if (AudioManager.Instance == null) return;
 
-        if (state == SituationManager.SituationStateEnum.Success && this.mailSuccessSFX != null)
+        if (state == SituationStateEnum.Success && this.mailSuccessSFX != null)
             AudioManager.Instance.PlaySFX(this.mailSuccessSFX);
-        else if (state == SituationManager.SituationStateEnum.Failed && this.mailFailedSFX != null)
+        else if (state == SituationStateEnum.Failed && this.mailFailedSFX != null)
             AudioManager.Instance.PlaySFX(this.mailFailedSFX, 0.25f);
     }
 
@@ -275,7 +275,7 @@ public class MailBoxManager : MonoBehaviour
         {
             bool pending = this.manager.PendingMailPresentation != null &&
                            this.manager.PendingMailPresentation.Mail == pair.Key;
-            bool active = this.manager.GetSituationState(pair.Key) == SituationManager.SituationStateEnum.Active;
+            bool active = this.manager.GetSituationState(pair.Key) == SituationStateEnum.Active;
 
             if (active && !this.readMails.Contains(pair.Key))
                 unreadCount++;

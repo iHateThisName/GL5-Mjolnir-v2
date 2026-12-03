@@ -200,7 +200,7 @@ public class StickyNoteController : MonoBehaviour
 
             hasTasks = true;
 
-            SituationManager.SituationStateEnum state =
+            SituationStateEnum state =
                 this.manager.GetSituationState(entry.situation);
 
             string label = string.IsNullOrWhiteSpace(entry.instruction)
@@ -208,13 +208,13 @@ public class StickyNoteController : MonoBehaviour
                 : entry.instruction;
 
             bool isCompleted =
-                state == SituationManager.SituationStateEnum.Success ||
-                state == SituationManager.SituationStateEnum.Failed;
+                state == SituationStateEnum.Success ||
+                state == SituationStateEnum.Failed;
 
             if (!isCompleted)
                 allCompleted = false;
 
-            if (state == SituationManager.SituationStateEnum.Active)
+            if (state == SituationStateEnum.Active)
             {
                 string line = $"{BULLET_PREFIX}{label}";
                 if (this.sortCompletedToBottom)

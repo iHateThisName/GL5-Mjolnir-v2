@@ -162,7 +162,7 @@ public class NpcSituationStageController : MonoBehaviour
     {
         if (changedSituation == null || SituationManager.Instance == null) return;
 
-        SituationManager.SituationStateEnum currentState = SituationManager.Instance.GetSituationState(changedSituation);
+        SituationStateEnum currentState = SituationManager.Instance.GetSituationState(changedSituation);
 
         foreach (NpcStage stage in this.stages)
         {
@@ -177,13 +177,16 @@ public class NpcSituationStageController : MonoBehaviour
 
     private void EvaluateAllStages()
     {
+        Debug.Log(
+        $"EvaluateAllStages called on '{gameObject.name}' Active:{gameObject.activeInHierarchy} Enabled:{enabled}",
+        this);
         if (SituationManager.Instance == null || !SituationManager.Instance.IsReady) return;
 
         foreach (NpcStage stage in this.stages)
         {
             if (stage.hasTriggered || stage.triggerSituation == null) continue;
 
-            SituationManager.SituationStateEnum currentState = SituationManager.Instance.GetSituationState(stage.triggerSituation);
+            SituationStateEnum currentState = SituationManager.Instance.GetSituationState(stage.triggerSituation);
             if (this.IsTriggerMet(stage.triggerWhen, currentState))
             {
                 this.ApplyStage(stage);
@@ -191,15 +194,15 @@ public class NpcSituationStageController : MonoBehaviour
         }
     }
 
-    private bool IsTriggerMet(StageTrigger trigger, SituationManager.SituationStateEnum state)
+    private bool IsTriggerMet(StageTrigger trigger, SituationStateEnum state)
     {
         return trigger switch
         {
-            StageTrigger.OnSuccess => state == SituationManager.SituationStateEnum.Success,
-            StageTrigger.OnFailed => state == SituationManager.SituationStateEnum.Failed,
-            StageTrigger.OnCompleted => state == SituationManager.SituationStateEnum.Success
-                                     || state == SituationManager.SituationStateEnum.Failed,
-            StageTrigger.OnActive => state == SituationManager.SituationStateEnum.Active,
+            StageTrigger.OnSuccess => state == SituationStateEnum.Success,
+            StageTrigger.OnFailed => state == SituationStateEnum.Failed,
+            StageTrigger.OnCompleted => state == SituationStateEnum.Success
+                                     || state == SituationStateEnum.Failed,
+            StageTrigger.OnActive => state == SituationStateEnum.Active,
             _ => false
         };
     }

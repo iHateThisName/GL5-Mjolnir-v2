@@ -94,6 +94,7 @@ public class SummaryUI : MonoBehaviour {
                 MailData mailData = situationData as MailData;
                 if (mailData.TaskType == TaskData.TaskTypeEnum.None) continue;
                 totalEmails++;
+                if (situationData.IsCompleted) completedEmails++;
                 // Non Main
                 if (mailData.TaskType != TaskData.TaskTypeEnum.Main) {
                     totalNonMailMainTask++;
@@ -101,7 +102,6 @@ public class SummaryUI : MonoBehaviour {
                     if (mailData.IsCompleted) acceptedNoneMainTask++;
                     continue;
                 }
-                if (situationData.IsCompleted) completedEmails++;
 
                 SituationManager.Instance.TryGetMailResolution(mailData, out MailResolution resolution);
                 if (resolution == null) continue;
@@ -189,7 +189,7 @@ public class SummaryUI : MonoBehaviour {
         } else if (completionRate >= 0.9f && scamReportOptionRate >= 0.9f) {
             return GradeEnum.A;
 
-        } else if (completionRate >= 0.7f && scamReportOptionRate >= 0.7f) {
+        } else if (completionRate >= 0.6f && scamReportOptionRate >= 0.7f) {
             return GradeEnum.B;
 
         } else {

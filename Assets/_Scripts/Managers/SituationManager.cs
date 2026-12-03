@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 
-[DefaultExecutionOrder(-9)]
+[DefaultExecutionOrder(-100)]
 public class SituationManager : Singleton<SituationManager>
 {
     [field: SerializeField] public List<SituationData> Situations { get; private set; } = new List<SituationData>();
@@ -43,7 +43,11 @@ public class SituationManager : Singleton<SituationManager>
     {
         if (!started) return;
         SubscribeConditions();
-        CheckAllSituationState();
+        //CheckAllSituationState(); // This is already happening
+    }
+
+    private void OnDestroy() {
+        this.Situations.Clear();
     }
 
     private System.Collections.IEnumerator Start()
@@ -52,9 +56,9 @@ public class SituationManager : Singleton<SituationManager>
         SubscribeConditions();
         foreach (SituationData situation in Situations.ToArray()) RegisterSituation(situation);
         // Let every component's Start initialize its conditions before auto-activation.
+        CheckAllSituationState();
         yield return null;
         ready = true;
-        CheckAllSituationState();
         RuntimeReady?.Invoke();
     }
 
@@ -77,11 +81,14 @@ public class SituationManager : Singleton<SituationManager>
     public void RegisterSituation(SituationData situation)
     {
         if (situation == null || states.ContainsKey(situation)) return;
+        //Debug.Log($"Registering {situation.SituationName} from {situation.name}", situation);
         // Insert first so circular references cannot recurse forever during registration.
         states.Add(situation, situation.InitialState);
         if (string.IsNullOrEmpty(situation.SituationName)) situation.SetSituationName(situation.name.ToString());
-        foreach (SituationData prerequisite in situation.RequiredSituations)
+        foreach (SituationData prerequisite in situation.RequiredSituations) {
+            //Debug.Log($"{situation.SituationName} -> requires -> {prerequisite.SituationName}");
             RegisterSituation(prerequisite);
+        }
         if (situation.ParentTask != null) RegisterSituation(situation.ParentTask);
     }
 
@@ -99,8 +106,9 @@ public class SituationManager : Singleton<SituationManager>
     public SituationStateEnum GetSituationState(SituationData situation)
     {
         if (situation == null) return SituationStateEnum.Inactive;
-        RegisterSituation(situation);
-        return states[situation];
+        //RegisterSituation(situation); We should not be adding situations
+        if (!states.TryGetValue(situation, out SituationStateEnum state)) return SituationStateEnum.Inactive;
+        return state;
     }
 
     public void OnCoditionChanged(ConditionTracker.ConditionState changed) => CheckAllSituationState();
@@ -227,6 +235,6 @@ public class SituationManager : Singleton<SituationManager>
         Debug.Log(text.ToString());
     }
 
+}
     [Serializable]
     public enum SituationStateEnum { Inactive = 0, Active = 1, Success = 2, Failed = 3 }
-}

@@ -17,13 +17,11 @@ public abstract class SituationData : ScriptableObject
     [SerializeField]
     private ConditionTracker.ConditionState[] resultingFailedConditions =
         Array.Empty<ConditionTracker.ConditionState>();
-    [SerializeField]
-    private SituationManager.SituationStateEnum initialState =
-        SituationManager.SituationStateEnum.Inactive;
+    [SerializeField] private SituationStateEnum initialState = SituationStateEnum.Inactive;
 
     public string SituationName => situationName;
     public SituationData ParentTask => parentSituation;
-    public SituationManager.SituationStateEnum InitialState => initialState;
+    public SituationStateEnum InitialState => initialState;
     public IReadOnlyList<SituationData> RequiredSituations =>
         Array.AsReadOnly(requiredSituations ?? Array.Empty<SituationData>());
     public IReadOnlyList<ConditionTracker.ConditionState> RequiredConditions =>
@@ -34,12 +32,12 @@ public abstract class SituationData : ScriptableObject
         Array.AsReadOnly(resultingFailedConditions ?? Array.Empty<ConditionTracker.ConditionState>());
 
     // Read-only compatibility facade for existing readers. No state is saved on this asset.
-    public SituationManager.SituationStateEnum SituationStateEnum =>
+    public SituationStateEnum SituationStateEnum =>
         SituationManager.Instance != null
             ? SituationManager.Instance.GetSituationState(this) : initialState;
 
-    public bool IsCompleted => SituationStateEnum == SituationManager.SituationStateEnum.Success ||
-                               SituationStateEnum == SituationManager.SituationStateEnum.Failed;
+    public bool IsCompleted => SituationStateEnum == SituationStateEnum.Success ||
+                               SituationStateEnum == SituationStateEnum.Failed;
 
     public bool IsRequiredSituationsCompleted()
     {

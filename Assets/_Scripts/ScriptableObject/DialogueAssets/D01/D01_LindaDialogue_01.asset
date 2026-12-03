@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 812a06c0293c5a3488cae37e5ce047d0, type: 3}
   m_Name: D01_LindaDialogue_01
   m_EditorClassIdentifier: Assembly-CSharp::DialogueAsset
-  situationName: AfterWelcome
+  situationName: 
   parentSituation: {fileID: 0}
   requiredSituations: []
   requiredConditions: []
